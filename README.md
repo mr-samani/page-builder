@@ -1,59 +1,104 @@
-# NgxPageBuilder
+# ngx-page-builder
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.1.
+**A visual page-building toolkit for creating configurable, reusable web pages with Angular.**
 
-## Development server
+[![npm version](https://img.shields.io/npm/v/ngx-page-builder)](https://www.npmjs.com/package/ngx-page-builder)
+[![npm downloads](https://img.shields.io/npm/dm/ngx-page-builder)](https://www.npmjs.com/package/ngx-page-builder)
 
-To start a local development server, run:
+- **Source repository:** https://github.com/mr-samani/page-builder
+- **Maintainer:** [@mr-samani](https://github.com/mr-samani)
+- **Related component toolkit:** [ngx-kit](https://github.com/mr-samani/ngx-kit)
 
-```bash
-ng serve
-```
+## Overview
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+ngx-page-builder is an Angular project for building page experiences from reusable, configurable sections and components. It is intended for products that need more than a static page template: a structured page model, a visual editing workflow, reusable content blocks, and responsive presentation.
 
-## Code scaffolding
+The project is designed around a schema-driven page-building approach. Page structure and component configuration are represented as data, allowing applications to manage and render configurable page experiences rather than hard-coding every page independently.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Project capabilities
 
-```bash
-ng generate component component-name
-```
+The project focuses on the following areas:
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+- **Visual page composition:** arrange reusable sections and components into a page.
+- **Reusable blocks:** build page sections that can be configured and reused.
+- **Responsive layouts:** define presentation behavior for different viewport sizes.
+- **Dynamic content:** connect page components to application data sources.
+- **Custom components:** extend the builder with application-specific UI.
+- **Preview and rendering:** work with page previews and the runtime rendering pipeline.
+- **Localization and direction:** support multilingual page experiences and RTL/LTR presentation.
 
-```bash
-ng generate --help
-```
+The exact APIs and supported configuration options are defined by the source and feature documentation in this repository.
 
-## Building
+## Technology
 
-To build the project run:
+- Angular 22
+- TypeScript
+- RxJS
+- ngx-kit for shared UI building blocks
+- TinyMCE integration for rich-text editing
+- Highcharts integration for chart experiences
 
-```bash
-ng build
-```
+## Development setup
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Requirements: a compatible Node.js version and npm.
 
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+Install dependencies:
 
 ```bash
-ng e2e
+npm install
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Start the development application:
 
-## Additional Resources
+```bash
+npm run start
+```
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+The development server uses port `4322` by default.
+
+Build the demo:
+
+```bash
+npm run build
+```
+
+Build the library (including the architecture boundary check):
+
+```bash
+npm run build:lib
+```
+
+Run tests:
+
+```bash
+npm test
+```
+
+Generate and validate icons:
+
+```bash
+npm run icons
+npm run icons:check
+```
+
+## Repository structure
+
+The repository contains the Angular library, demo application, shared implementation, and scripts used for architecture checks and icon generation. Explore the `projects` and `scripts` directories to find the implementation and development tooling.
+
+## Related project
+
+[ngx-kit](https://github.com/mr-samani/ngx-kit) provides reusable Angular components and utilities used across the ecosystem. Its [documentation and demo](https://mr-samani.github.io/ngx-kit/) show the component APIs and usage examples.
+
+## Contributing
+
+Issues and focused pull requests are welcome. When reporting a problem, include:
+
+- Angular and Node.js versions
+- Browser and operating system
+- Minimal reproduction or relevant source excerpt
+- Expected behavior and actual behavior
+- Steps to reproduce
+
+## License
+
+See the repository's [LICENSE](LICENSE) file.
