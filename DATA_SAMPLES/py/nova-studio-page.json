@@ -1,0 +1,1662 @@
+{
+  "config": {
+    "title": "NOVA Studio | طراحی وب‌سایت حرفه‌ای",
+    "description": "طراحی و توسعه وب‌سایت‌های شخصی، شرکتی و فروشگاهی",
+    "direction": "rtl",
+    "lang": "fa",
+    "fontFamily": "'Vazirmatn', sans-serif",
+    "colorScheme": "auto",
+    "baseFontSize": 16,
+    "backgroundColor": "#f8f9fc",
+    "color": "#15172a",
+    "orientation": "Portrait"
+  },
+  "data": [
+    {
+      "order": 0,
+      "config": {
+        "title": "خانه",
+        "path": "/",
+        "direction": "rtl",
+        "lang": "fa"
+      },
+      "headerItems": [],
+      "bodyItems": [
+        {
+          "id": "nova-header",
+          "tag": "header",
+          "classList": ["blk-nova-header"],
+          "canHaveChild": true,
+          "children": [
+            {
+              "id": "header-inner",
+              "tag": "div",
+              "classList": ["blk-header-inner"],
+              "canHaveChild": true,
+              "children": [
+                {
+                  "id": "nova-logo",
+                  "tag": "a",
+                  "classList": ["blk-nova-logo"],
+                  "content": "NOVA",
+                  "css": {
+                    "base": "font-size:27px;font-weight:900;letter-spacing:-1.5px;color:var(--text);text-decoration:none;"
+                  },
+                  "options": {
+                    "attributes": {
+                      "href": "#home",
+                      "aria-label": "NOVA Studio"
+                    }
+                  }
+                },
+                {
+                  "id": "nova-navigation",
+                  "tag": "nav",
+                  "classList": ["blk-nova-navigation"],
+                  "canHaveChild": true,
+                  "children": [
+                    {
+                      "id": "nav-services",
+                      "tag": "a",
+                      "classList": ["blk-nav-services"],
+                      "content": "خدمات ما",
+                      "css": {
+                        "base": "color:var(--text-muted);text-decoration:none;font-size:14px;font-weight:600;"
+                      },
+                      "options": {
+                        "attributes": {
+                          "href": "#services"
+                        }
+                      }
+                    },
+                    {
+                      "id": "nav-portfolio",
+                      "tag": "a",
+                      "classList": ["blk-nav-portfolio"],
+                      "content": "نمونه‌کارها",
+                      "css": {
+                        "base": "color:var(--text-muted);text-decoration:none;font-size:14px;font-weight:600;"
+                      },
+                      "options": {
+                        "attributes": {
+                          "href": "#portfolio"
+                        }
+                      }
+                    },
+                    {
+                      "id": "nav-platform",
+                      "tag": "a",
+                      "classList": ["blk-nav-platform"],
+                      "content": "امکانات",
+                      "css": {
+                        "base": "color:var(--text-muted);text-decoration:none;font-size:14px;font-weight:600;"
+                      },
+                      "options": {
+                        "attributes": {
+                          "href": "#platform"
+                        }
+                      }
+                    },
+                    {
+                      "id": "nav-process",
+                      "tag": "a",
+                      "classList": ["blk-nav-process"],
+                      "content": "مراحل همکاری",
+                      "css": {
+                        "base": "color:var(--text-muted);text-decoration:none;font-size:14px;font-weight:600;"
+                      },
+                      "options": {
+                        "attributes": {
+                          "href": "#process"
+                        }
+                      }
+                    }
+                  ],
+                  "css": {
+                    "base": "display:flex;align-items:center;gap:34px;"
+                  }
+                },
+                {
+                  "id": "header-cta",
+                  "tag": "a",
+                  "classList": ["blk-header-cta"],
+                  "content": "شروع یک پروژه",
+                  "css": {
+                    "base": "display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 24px;border-radius:999px;font-size:14px;font-weight:700;text-decoration:none;transition:all .25s ease;background:var(--primary);color:white;box-shadow:0 8px 25px var(--primary-shadow);"
+                  },
+                  "options": {
+                    "attributes": {
+                      "href": "#contact"
+                    }
+                  }
+                }
+              ],
+              "css": {
+                "base": "max-width:1240px;width:100%;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:24px;"
+              }
+            }
+          ],
+          "css": {
+            "base": "position:relative;z-index:10;width:100%;padding:20px 5%;background:var(--header-bg);border-bottom:1px solid var(--border);"
+          }
+        },
+        {
+          "id": "nova-main",
+          "tag": "main",
+          "classList": ["blk-nova-main"],
+          "canHaveChild": true,
+          "children": [
+            {
+              "id": "hero-section",
+              "tag": "section",
+              "classList": ["blk-hero-section"],
+              "canHaveChild": true,
+              "children": [
+                {
+                  "id": "hero-grid",
+                  "tag": "div",
+                  "classList": ["blk-hero-grid"],
+                  "canHaveChild": true,
+                  "children": [
+                    {
+                      "id": "hero-copy",
+                      "tag": "div",
+                      "classList": ["blk-hero-copy"],
+                      "canHaveChild": true,
+                      "children": [
+                        {
+                          "id": "hero-eyebrow",
+                          "tag": "div",
+                          "classList": ["blk-hero-eyebrow"],
+                          "content": "طراحی وب‌سایت، فراتر از انتظار",
+                          "css": {
+                            "base": "display:inline-flex;align-items:center;gap:9px;padding:9px 15px;border:1px solid var(--border);border-radius:999px;color:var(--primary);background:var(--surface);font-size:13px;font-weight:700;"
+                          }
+                        },
+                        {
+                          "id": "hero-title",
+                          "tag": "h1",
+                          "classList": ["blk-hero-title"],
+                          "content": "برای کسب‌وکارت، یک تجربهٔ دیجیتال متفاوت بساز.",
+                          "css": {
+                            "base": "font-size:clamp(42px,6vw,76px);line-height:1.3;font-weight:900;letter-spacing:-2.5px;color:var(--text);margin:22px 0;"
+                          }
+                        },
+                        {
+                          "id": "hero-description",
+                          "tag": "p",
+                          "classList": ["blk-hero-description"],
+                          "content": "از وب‌سایت شخصی و شرکتی تا فروشگاه آنلاین؛ ما تجربه‌ای طراحی می‌کنیم که هویت برندت را نشان دهد، اعتماد بسازد و مشتری را به اقدام دعوت کند.",
+                          "css": {
+                            "base": "font-size:17px;line-height:2.1;color:var(--text-muted);max-width:570px;"
+                          }
+                        },
+                        {
+                          "id": "hero-actions",
+                          "tag": "div",
+                          "classList": ["blk-hero-actions"],
+                          "canHaveChild": true,
+                          "children": [
+                            {
+                              "id": "hero-primary",
+                              "tag": "a",
+                              "classList": ["blk-hero-primary"],
+                              "content": "پروژه‌ات را شروع کن",
+                              "css": {
+                                "base": "display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 24px;border-radius:999px;font-size:14px;font-weight:700;text-decoration:none;transition:all .25s ease;background:var(--primary);color:white;box-shadow:0 8px 25px var(--primary-shadow);"
+                              },
+                              "options": {
+                                "attributes": {
+                                  "href": "#contact"
+                                }
+                              }
+                            },
+                            {
+                              "id": "hero-secondary",
+                              "tag": "a",
+                              "classList": ["blk-hero-secondary"],
+                              "content": "دیدن نمونه‌کارها",
+                              "css": {
+                                "base": "display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 24px;border-radius:999px;font-size:14px;font-weight:700;text-decoration:none;transition:all .25s ease;background:var(--surface);color:var(--text);border:1px solid var(--border);"
+                              },
+                              "options": {
+                                "attributes": {
+                                  "href": "#portfolio"
+                                }
+                              }
+                            }
+                          ],
+                          "css": {
+                            "base": "display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;"
+                          }
+                        },
+                        {
+                          "id": "hero-note",
+                          "tag": "div",
+                          "classList": ["blk-hero-note"],
+                          "content": "طراحی اختصاصی  ·  توسعه مدرن  ·  تجربه کاربری حرفه‌ای",
+                          "css": {
+                            "base": "margin-top:24px;color:var(--text-soft);font-size:12px;"
+                          }
+                        }
+                      ],
+                      "css": {
+                        "base": "display:flex;flex-direction:column;align-items:flex-start;"
+                      }
+                    },
+                    {
+                      "id": "hero-visual",
+                      "tag": "div",
+                      "classList": ["blk-hero-visual"],
+                      "canHaveChild": true,
+                      "children": [
+                        {
+                          "id": "hero-photo",
+                          "tag": "img",
+                          "classList": ["blk-hero-photo"],
+                          "css": {
+                            "base": "width:100%;height:100%;min-height:490px;object-fit:cover;border-radius:30px;"
+                          },
+                          "options": {
+                            "attributes": {
+                              "src": "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1400&q=85",
+                              "alt": "فضای کاری مدرن و خلاقانه",
+                              "loading": "lazy",
+                              "decoding": "async"
+                            }
+                          }
+                        },
+                        {
+                          "id": "hero-floating-card",
+                          "tag": "div",
+                          "classList": ["blk-hero-floating-card"],
+                          "canHaveChild": true,
+                          "children": [
+                            {
+                              "id": "hero-floating-label",
+                              "tag": "p",
+                              "classList": ["blk-hero-floating-label"],
+                              "content": "یک ایده تا یک تجربه واقعی",
+                              "css": {
+                                "base": "font-size:12px;color:var(--text-muted);"
+                              }
+                            },
+                            {
+                              "id": "hero-floating-title",
+                              "tag": "p",
+                              "classList": ["blk-hero-floating-title"],
+                              "content": "Your next digital chapter",
+                              "css": {
+                                "base": "font-size:18px;font-weight:800;color:var(--text);"
+                              }
+                            },
+                            {
+                              "id": "hero-floating-detail",
+                              "tag": "p",
+                              "classList": ["blk-hero-floating-detail"],
+                              "content": "Designed around your business",
+                              "css": {
+                                "base": "font-size:11px;color:var(--text-soft);"
+                              }
+                            }
+                          ],
+                          "css": {
+                            "base": "position:absolute;bottom:25px;right:25px;width:260px;padding:20px;background:var(--glass);backdrop-filter:blur(18px);border:1px solid var(--glass-border);border-radius:20px;"
+                          }
+                        }
+                      ],
+                      "css": {
+                        "base": "position:relative;width:100%;min-height:490px;border-radius:30px;overflow:hidden;"
+                      }
+                    }
+                  ],
+                  "css": {
+                    "base": "max-width:1240px;margin:auto;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:70px;"
+                  }
+                }
+              ],
+              "css": {
+                "base": "padding:90px 5% 110px;background:var(--hero-background);overflow:hidden;"
+              }
+            },
+            {
+              "id": "trust-section",
+              "tag": "section",
+              "classList": ["blk-trust-section"],
+              "canHaveChild": true,
+              "children": [
+                {
+                  "id": "trust-caption",
+                  "tag": "p",
+                  "classList": ["blk-trust-caption"],
+                  "content": "یک وب‌سایت حرفه‌ای، نقطه شروع ارتباطی ماندگار با مشتریان شماست.",
+                  "css": {
+                    "base": "text-align:center;color:var(--text-muted);font-size:14px;"
+                  }
+                },
+                {
+                  "id": "trust-items",
+                  "tag": "div",
+                  "classList": ["blk-trust-items"],
+                  "canHaveChild": true,
+                  "children": [
+                    {
+                      "id": "trust-one",
+                      "tag": "p",
+                      "classList": ["blk-trust-one"],
+                      "content": "طراحی اختصاصی",
+                      "css": {
+                        "base": "font-weight:800;color:var(--text);font-size:15px;"
+                      }
+                    },
+                    {
+                      "id": "trust-two",
+                      "tag": "p",
+                      "classList": ["blk-trust-two"],
+                      "content": "تجربه کاربری",
+                      "css": {
+                        "base": "font-weight:800;color:var(--text);font-size:15px;"
+                      }
+                    },
+                    {
+                      "id": "trust-three",
+                      "tag": "p",
+                      "classList": ["blk-trust-three"],
+                      "content": "سئوی فنی",
+                      "css": {
+                        "base": "font-weight:800;color:var(--text);font-size:15px;"
+                      }
+                    },
+                    {
+                      "id": "trust-four",
+                      "tag": "p",
+                      "classList": ["blk-trust-four"],
+                      "content": "عملکرد سریع",
+                      "css": {
+                        "base": "font-weight:800;color:var(--text);font-size:15px;"
+                      }
+                    },
+                    {
+                      "id": "trust-five",
+                      "tag": "p",
+                      "classList": ["blk-trust-five"],
+                      "content": "توسعه مدرن",
+                      "css": {
+                        "base": "font-weight:800;color:var(--text);font-size:15px;"
+                      }
+                    }
+                  ],
+                  "css": {
+                    "base": "max-width:1100px;margin:35px auto 0;display:flex;flex-wrap:wrap;justify-content:space-around;align-items:center;gap:28px;"
+                  }
+                }
+              ],
+              "css": {
+                "base": "padding:42px 5%;background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);"
+              }
+            },
+            {
+              "id": "services-section",
+              "tag": "section",
+              "classList": ["blk-services-section"],
+              "canHaveChild": true,
+              "children": [
+                {
+                  "id": "services-eyebrow",
+                  "tag": "p",
+                  "classList": ["blk-services-eyebrow"],
+                  "content": "WHAT WE CREATE",
+                  "css": {
+                    "base": "font-size:12px;letter-spacing:2px;color:var(--primary);font-weight:800;text-align:center;"
+                  }
+                },
+                {
+                  "id": "services-title",
+                  "tag": "h2",
+                  "classList": ["blk-services-title"],
+                  "content": "هر کسب‌وکاری، داستان دیجیتال خودش را دارد.",
+                  "css": {
+                    "base": "font-size:clamp(30px,4vw,46px);font-weight:900;text-align:center;color:var(--text);margin:15px auto;"
+                  }
+                },
+                {
+                  "id": "services-description",
+                  "tag": "p",
+                  "classList": ["blk-services-description"],
+                  "content": "راهکار مناسب خودت را انتخاب کن؛ ما آن را به یک تجربه آنلاین تبدیل می‌کنیم.",
+                  "css": {
+                    "base": "text-align:center;color:var(--text-muted);font-size:15px;"
+                  }
+                },
+                {
+                  "id": "services-grid",
+                  "tag": "div",
+                  "classList": ["blk-services-grid"],
+                  "canHaveChild": true,
+                  "children": [
+                    {
+                      "id": "service-personal",
+                      "tag": "div",
+                      "classList": ["blk-service-personal"],
+                      "canHaveChild": true,
+                      "children": [
+                        {
+                          "id": "service-personal-number",
+                          "tag": "p",
+                          "classList": ["blk-service-personal-number"],
+                          "content": "01",
+                          "css": {
+                            "base": "font-size:13px;font-weight:800;color:var(--primary);"
+                          }
+                        },
+                        {
+                          "id": "service-personal-title",
+                          "tag": "h3",
+                          "classList": ["blk-service-personal-title"],
+                          "content": "وب‌سایت شخصی",
+                          "css": {
+                            "base": "font-size:23px;font-weight:800;color:var(--text);margin:25px 0 12px;"
+                          }
+                        },
+                        {
+                          "id": "service-personal-description",
+                          "tag": "p",
+                          "classList": ["blk-service-personal-description"],
+                          "content": "برای متخصصان، مشاوران، هنرمندان و افرادی که می‌خواهند حضور حرفه‌ای و متمایزی در فضای آنلاین داشته باشند.",
+                          "css": {
+                            "base": "font-size:14px;line-height:2.1;color:var(--text-muted);"
+                          }
+                        },
+                        {
+                          "id": "service-personal-link",
+                          "tag": "p",
+                          "classList": ["blk-service-personal-link"],
+                          "content": "از من بیشتر بدان  ←",
+                          "css": {
+                            "base": "font-size:13px;font-weight:800;color:var(--primary);margin-top:24px;"
+                          }
+                        }
+                      ],
+                      "css": {
+                        "base": "background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:26px;box-shadow:var(--shadow-card);transition:transform .25s ease,border-color .25s ease;"
+                      }
+                    },
+                    {
+                      "id": "service-business",
+                      "tag": "div",
+                      "classList": ["blk-service-business"],
+                      "canHaveChild": true,
+                      "children": [
+                        {
+                          "id": "service-business-number",
+                          "tag": "p",
+                          "classList": ["blk-service-business-number"],
+                          "content": "02",
+                          "css": {
+                            "base": "font-size:13px;font-weight:800;color:var(--primary);"
+                          }
+                        },
+                        {
+                          "id": "service-business-title",
+                          "tag": "h3",
+                          "classList": ["blk-service-business-title"],
+                          "content": "وب‌سایت شرکتی",
+                          "css": {
+                            "base": "font-size:23px;font-weight:800;color:var(--text);margin:25px 0 12px;"
+                          }
+                        },
+                        {
+                          "id": "service-business-description",
+                          "tag": "p",
+                          "classList": ["blk-service-business-description"],
+                          "content": "معرفی خدمات، نمایش اعتبار برند، جذب مشتری و ساختن یک تصویر حرفه‌ای از کسب‌وکار شما.",
+                          "css": {
+                            "base": "font-size:14px;line-height:2.1;color:var(--text-muted);"
+                          }
+                        },
+                        {
+                          "id": "service-business-link",
+                          "tag": "p",
+                          "classList": ["blk-service-business-link"],
+                          "content": "معرفی کسب‌وکار  ←",
+                          "css": {
+                            "base": "font-size:13px;font-weight:800;color:var(--primary);margin-top:24px;"
+                          }
+                        }
+                      ],
+                      "css": {
+                        "base": "background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:26px;box-shadow:var(--shadow-card);transition:transform .25s ease,border-color .25s ease;"
+                      }
+                    },
+                    {
+                      "id": "service-shop",
+                      "tag": "div",
+                      "classList": ["blk-service-shop"],
+                      "canHaveChild": true,
+                      "children": [
+                        {
+                          "id": "service-shop-number",
+                          "tag": "p",
+                          "classList": ["blk-service-shop-number"],
+                          "content": "03",
+                          "css": {
+                            "base": "font-size:13px;font-weight:800;color:var(--primary);"
+                          }
+                        },
+                        {
+                          "id": "service-shop-title",
+                          "tag": "h3",
+                          "classList": ["blk-service-shop-title"],
+                          "content": "فروشگاه اینترنتی",
+                          "css": {
+                            "base": "font-size:23px;font-weight:800;color:var(--text);margin:25px 0 12px;"
+                          }
+                        },
+                        {
+                          "id": "service-shop-description",
+                          "tag": "p",
+                          "classList": ["blk-service-shop-description"],
+                          "content": "تجربه خرید ساده و جذاب با دسته‌بندی محصولات، صفحات محصول و مسیر خرید بهینه.",
+                          "css": {
+                            "base": "font-size:14px;line-height:2.1;color:var(--text-muted);"
+                          }
+                        },
+                        {
+                          "id": "service-shop-link",
+                          "tag": "p",
+                          "classList": ["blk-service-shop-link"],
+                          "content": "شروع فروش آنلاین  ←",
+                          "css": {
+                            "base": "font-size:13px;font-weight:800;color:var(--primary);margin-top:24px;"
+                          }
+                        }
+                      ],
+                      "css": {
+                        "base": "background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:26px;box-shadow:var(--shadow-card);transition:transform .25s ease,border-color .25s ease;"
+                      }
+                    },
+                    {
+                      "id": "service-landing",
+                      "tag": "div",
+                      "classList": ["blk-service-landing"],
+                      "canHaveChild": true,
+                      "children": [
+                        {
+                          "id": "service-landing-number",
+                          "tag": "p",
+                          "classList": ["blk-service-landing-number"],
+                          "content": "04",
+                          "css": {
+                            "base": "font-size:13px;font-weight:800;color:var(--primary);"
+                          }
+                        },
+                        {
+                          "id": "service-landing-title",
+                          "tag": "h3",
+                          "classList": ["blk-service-landing-title"],
+                          "content": "لندینگ پیج",
+                          "css": {
+                            "base": "font-size:23px;font-weight:800;color:var(--text);margin:25px 0 12px;"
+                          }
+                        },
+                        {
+                          "id": "service-landing-description",
+                          "tag": "p",
+                          "classList": ["blk-service-landing-description"],
+                          "content": "صفحات هدفمند برای معرفی محصول، کمپین‌های تبلیغاتی و تبدیل بازدیدکننده به مشتری.",
+                          "css": {
+                            "base": "font-size:14px;line-height:2.1;color:var(--text-muted);"
+                          }
+                        },
+                        {
+                          "id": "service-landing-link",
+                          "tag": "p",
+                          "classList": ["blk-service-landing-link"],
+                          "content": "معرفی محصول  ←",
+                          "css": {
+                            "base": "font-size:13px;font-weight:800;color:var(--primary);margin-top:24px;"
+                          }
+                        }
+                      ],
+                      "css": {
+                        "base": "background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:26px;box-shadow:var(--shadow-card);transition:transform .25s ease,border-color .25s ease;"
+                      }
+                    }
+                  ],
+                  "css": {
+                    "base": "max-width:1240px;margin:55px auto 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;"
+                  }
+                }
+              ],
+              "css": {
+                "base": "padding:105px 5%;background:var(--background);"
+              }
+            },
+            {
+              "id": "portfolio-section",
+              "tag": "section",
+              "classList": ["blk-portfolio-section"],
+              "canHaveChild": true,
+              "children": [
+                {
+                  "id": "portfolio-heading",
+                  "tag": "div",
+                  "classList": ["blk-portfolio-heading"],
+                  "canHaveChild": true,
+                  "children": [
+                    {
+                      "id": "portfolio-heading-copy",
+                      "tag": "div",
+                      "classList": ["blk-portfolio-heading-copy"],
+                      "canHaveChild": true,
+                      "children": [
+                        {
+                          "id": "portfolio-eyebrow",
+                          "tag": "p",
+                          "classList": ["blk-portfolio-eyebrow"],
+                          "content": "SELECTED WORK",
+                          "css": {
+                            "base": "font-size:12px;letter-spacing:2px;color:var(--primary);font-weight:800;"
+                          }
+                        },
+                        {
+                          "id": "portfolio-title",
+                          "tag": "h2",
+                          "classList": ["blk-portfolio-title"],
+                          "content": "نمونه‌هایی از دنیای دیجیتال ما",
+                          "css": {
+                            "base": "font-size:clamp(30px,4vw,48px);line-height:1.25;font-weight:800;letter-spacing:-1.5px;color:var(--text);margin:0;"
+                          }
+                        },
+                        {
+                          "id": "portfolio-description",
+                          "tag": "p",
+                          "classList": ["blk-portfolio-description"],
+                          "content": "هر پروژه با توجه به هویت، مخاطب و هدف کسب‌وکار طراحی می‌شود.",
+                          "css": {
+                            "base": "font-size:14px;color:var(--text-muted);margin-top:12px;"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "portfolio-button",
+                      "tag": "a",
+                      "classList": ["blk-portfolio-button"],
+                      "content": "شروع پروژه مشابه",
+                      "css": {
+                        "base": "display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 24px;border-radius:999px;font-size:14px;font-weight:700;text-decoration:none;transition:all .25s ease;background:var(--surface);color:var(--text);border:1px solid var(--border);"
+                      },
+                      "options": {
+                        "attributes": {
+                          "href": "#contact"
+                        }
+                      }
+                    }
+                  ],
+                  "css": {
+                    "base": "display:flex;align-items:end;justify-content:space-between;gap:25px;max-width:1240px;margin:auto;"
+                  }
+                },
+                {
+                  "id": "portfolio-grid",
+                  "tag": "div",
+                  "classList": ["blk-portfolio-grid"],
+                  "canHaveChild": true,
+                  "children": [
+                    {
+                      "id": "project-fashion",
+                      "tag": "article",
+                      "classList": ["blk-project-fashion"],
+                      "canHaveChild": true,
+                      "children": [
+                        {
+                          "id": "project-fashion-image-wrap",
+                          "tag": "div",
+                          "classList": ["blk-project-fashion-image-wrap"],
+                          "canHaveChild": true,
+                          "children": [
+                            {
+                              "id": "project-fashion-image",
+                              "tag": "img",
+                              "classList": ["blk-project-fashion-image"],
+                              "css": {
+                                "base": "display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit;"
+                              },
+                              "options": {
+                                "attributes": {
+                                  "src": "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1000&q=85",
+                                  "alt": "فروشگاه مد و پوشاک",
+                                  "loading": "lazy",
+                                  "decoding": "async"
+                                }
+                              }
+                            }
+                          ],
+                          "css": {
+                            "base": "height:300px;overflow:hidden;border-radius:20px;background:var(--surface);"
+                          }
+                        },
+                        {
+                          "id": "project-fashion-title",
+                          "tag": "h3",
+                          "classList": ["blk-project-fashion-title"],
+                          "content": "فروشگاه مد و پوشاک",
+                          "css": {
+                            "base": "font-size:20px;font-weight:800;color:var(--text);margin:18px 0 7px;"
+                          }
+                        },
+                        {
+                          "id": "project-fashion-category",
+                          "tag": "p",
+                          "classList": ["blk-project-fashion-category"],
+                          "content": "فروشگاه آنلاین · طراحی فروشگاهی",
+                          "css": {
+                            "base": "font-size:13px;color:var(--text-muted);"
+                          }
+                        }
+                      ],
+                      "css": {
+                        "base": "min-width:0;"
+                      }
+                    },
+                    {
+                      "id": "project-interior",
+                      "tag": "article",
+                      "classList": ["blk-project-interior"],
+                      "canHaveChild": true,
+                      "children": [
+                        {
+                          "id": "project-interior-image-wrap",
+                          "tag": "div",
+                          "classList": ["blk-project-interior-image-wrap"],
+                          "canHaveChild": true,
+                          "children": [
+                            {
+                              "id": "project-interior-image",
+                              "tag": "img",
+                              "classList": ["blk-project-interior-image"],
+                              "css": {
+                                "base": "display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit;"
+                              },
+                              "options": {
+                                "attributes": {
+                                  "src": "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=85",
+                                  "alt": "استودیو معماری",
+                                  "loading": "lazy",
+                                  "decoding": "async"
+                                }
+                              }
+                            }
+                          ],
+                          "css": {
+                            "base": "height:300px;overflow:hidden;border-radius:20px;background:var(--surface);"
+                          }
+                        },
+                        {
+                          "id": "project-interior-title",
+                          "tag": "h3",
+                          "classList": ["blk-project-interior-title"],
+                          "content": "استودیو معماری",
+                          "css": {
+                            "base": "font-size:20px;font-weight:800;color:var(--text);margin:18px 0 7px;"
+                          }
+                        },
+                        {
+                          "id": "project-interior-category",
+                          "tag": "p",
+                          "classList": ["blk-project-interior-category"],
+                          "content": "وب‌سایت شرکتی · معرفی خدمات",
+                          "css": {
+                            "base": "font-size:13px;color:var(--text-muted);"
+                          }
+                        }
+                      ],
+                      "css": {
+                        "base": "min-width:0;"
+                      }
+                    },
+                    {
+                      "id": "project-tech",
+                      "tag": "article",
+                      "classList": ["blk-project-tech"],
+                      "canHaveChild": true,
+                      "children": [
+                        {
+                          "id": "project-tech-image-wrap",
+                          "tag": "div",
+                          "classList": ["blk-project-tech-image-wrap"],
+                          "canHaveChild": true,
+                          "children": [
+                            {
+                              "id": "project-tech-image",
+                              "tag": "img",
+                              "classList": ["blk-project-tech-image"],
+                              "css": {
+                                "base": "display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit;"
+                              },
+                              "options": {
+                                "attributes": {
+                                  "src": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=85",
+                                  "alt": "برند تکنولوژی",
+                                  "loading": "lazy",
+                                  "decoding": "async"
+                                }
+                              }
+                            }
+                          ],
+                          "css": {
+                            "base": "height:300px;overflow:hidden;border-radius:20px;background:var(--surface);"
+                          }
+                        },
+                        {
+                          "id": "project-tech-title",
+                          "tag": "h3",
+                          "classList": ["blk-project-tech-title"],
+                          "content": "برند تکنولوژی",
+                          "css": {
+                            "base": "font-size:20px;font-weight:800;color:var(--text);margin:18px 0 7px;"
+                          }
+                        },
+                        {
+                          "id": "project-tech-category",
+                          "tag": "p",
+                          "classList": ["blk-project-tech-category"],
+                          "content": "لندینگ پیج · معرفی محصول",
+                          "css": {
+                            "base": "font-size:13px;color:var(--text-muted);"
+                          }
+                        }
+                      ],
+                      "css": {
+                        "base": "min-width:0;"
+                      }
+                    }
+                  ],
+                  "css": {
+                    "base": "max-width:1240px;margin:45px auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:25px;"
+                  }
+                }
+              ],
+              "css": {
+                "base": "padding:105px 5%;background:var(--surface);"
+              }
+            },
+            {
+              "id": "platform-section",
+              "tag": "section",
+              "classList": ["blk-platform-section"],
+              "canHaveChild": true,
+              "children": [
+                {
+                  "id": "platform-layout",
+                  "tag": "div",
+                  "classList": ["blk-platform-layout"],
+                  "canHaveChild": true,
+                  "children": [
+                    {
+                      "id": "platform-visual",
+                      "tag": "div",
+                      "classList": ["blk-platform-visual"],
+                      "canHaveChild": true,
+                      "children": [
+                        {
+                          "id": "platform-image",
+                          "tag": "img",
+                          "classList": ["blk-platform-image"],
+                          "css": {
+                            "base": "width:100%;height:100%;min-height:430px;object-fit:cover;border-radius:26px;"
+                          },
+                          "options": {
+                            "attributes": {
+                              "src": "https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=1200&q=85",
+                              "alt": "طراحی رابط کاربری و صفحات وب",
+                              "loading": "lazy",
+                              "decoding": "async"
+                            }
+                          }
+                        }
+                      ],
+                      "css": {
+                        "base": "border-radius:26px;overflow:hidden;"
+                      }
+                    },
+                    {
+                      "id": "platform-copy",
+                      "tag": "div",
+                      "classList": ["blk-platform-copy"],
+                      "canHaveChild": true,
+                      "children": [
+                        {
+                          "id": "platform-eyebrow",
+                          "tag": "p",
+                          "classList": ["blk-platform-eyebrow"],
+                          "content": "A BETTER WAY TO BUILD",
+                          "css": {
+                            "base": "font-size:12px;letter-spacing:2px;color:var(--primary);font-weight:800;"
+                          }
+                        },
+                        {
+                          "id": "platform-title",
+                          "tag": "h2",
+                          "classList": ["blk-platform-title"],
+                          "content": "وب‌سایتت را فقط طراحی نکن؛ آن را مدیریت کن.",
+                          "css": {
+                            "base": "font-size:clamp(32px,4vw,48px);line-height:1.4;font-weight:900;color:var(--text);margin:18px 0;"
+                          }
+                        },
+                        {
+                          "id": "platform-description",
+                          "tag": "p",
+                          "classList": ["blk-platform-description"],
+                          "content": "با ساختار ماژولار و قالب‌های قابل ویرایش، تغییر و توسعه صفحات ساده‌تر می‌شود. محتوا، تصاویر و بخش‌های سایت را متناسب با نیاز کسب‌وکارت مدیریت کن.",
+                          "css": {
+                            "base": "font-size:15px;line-height:2.2;color:var(--text-muted);"
+                          }
+                        },
+                        {
+                          "id": "platform-features",
+                          "tag": "div",
+                          "classList": ["blk-platform-features"],
+                          "canHaveChild": true,
+                          "children": [
+                            {
+                              "id": "feature-one",
+                              "tag": "p",
+                              "classList": ["blk-feature-one"],
+                              "content": "✓  قالب‌های قابل ویرایش"
+                            },
+                            {
+                              "id": "feature-two",
+                              "tag": "p",
+                              "classList": ["blk-feature-two"],
+                              "content": "✓  طراحی واکنش‌گرا"
+                            },
+                            {
+                              "id": "feature-three",
+                              "tag": "p",
+                              "classList": ["blk-feature-three"],
+                              "content": "✓  ساختار ماژولار صفحات"
+                            },
+                            {
+                              "id": "feature-four",
+                              "tag": "p",
+                              "classList": ["blk-feature-four"],
+                              "content": "✓  توسعه‌پذیر و قابل سفارشی‌سازی"
+                            }
+                          ],
+                          "css": {
+                            "base": "display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:28px 0;"
+                          }
+                        },
+                        {
+                          "id": "platform-cta",
+                          "tag": "a",
+                          "classList": ["blk-platform-cta"],
+                          "content": "درباره امکانات بیشتر بدان",
+                          "css": {
+                            "base": "display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 24px;border-radius:999px;font-size:14px;font-weight:700;text-decoration:none;transition:all .25s ease;background:var(--primary);color:white;box-shadow:0 8px 25px var(--primary-shadow);"
+                          },
+                          "options": {
+                            "attributes": {
+                              "href": "#contact"
+                            }
+                          }
+                        }
+                      ],
+                      "css": {
+                        "base": "display:flex;flex-direction:column;align-items:flex-start;"
+                      }
+                    }
+                  ],
+                  "css": {
+                    "base": "max-width:1240px;margin:auto;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:65px;"
+                  }
+                }
+              ],
+              "css": {
+                "base": "padding:105px 5%;background:var(--background);"
+              }
+            },
+            {
+              "id": "technology-section",
+              "tag": "section",
+              "classList": ["blk-technology-section"],
+              "canHaveChild": true,
+              "children": [
+                {
+                  "id": "technology-eyebrow",
+                  "tag": "p",
+                  "classList": ["blk-technology-eyebrow"],
+                  "content": "BUILT WITH MODERN TECHNOLOGY",
+                  "css": {
+                    "base": "font-size:12px;letter-spacing:2px;color:var(--primary);font-weight:800;text-align:center;"
+                  }
+                },
+                {
+                  "id": "technology-title",
+                  "tag": "h2",
+                  "classList": ["blk-technology-title"],
+                  "content": "زیبایی در ظاهر؛ دقت در زیرساخت.",
+                  "css": {
+                    "base": "font-size:clamp(30px,4vw,44px);font-weight:900;text-align:center;color:var(--text);margin:18px auto;"
+                  }
+                },
+                {
+                  "id": "technology-description",
+                  "tag": "p",
+                  "classList": ["blk-technology-description"],
+                  "content": "تجربه کاربری خوب باید با معماری فنی مناسب همراه باشد.",
+                  "css": {
+                    "base": "text-align:center;font-size:15px;color:var(--text-muted);"
+                  }
+                },
+                {
+                  "id": "technology-grid",
+                  "tag": "div",
+                  "classList": ["blk-technology-grid"],
+                  "canHaveChild": true,
+                  "children": [
+                    {
+                      "id": "tech-angular",
+                      "tag": "div",
+                      "classList": ["blk-tech-angular"],
+                      "canHaveChild": true,
+                      "children": [
+                        {
+                          "id": "tech-angular-name",
+                          "tag": "h3",
+                          "classList": ["blk-tech-angular-name"],
+                          "content": "Angular 22",
+                          "css": {
+                            "base": "font-size:24px;font-weight:900;color:var(--primary);"
+                          }
+                        },
+                        {
+                          "id": "tech-angular-description",
+                          "tag": "p",
+                          "classList": ["blk-tech-angular-description"],
+                          "content": "رابط کاربری مدرن و ساختارمند",
+                          "css": {
+                            "base": "font-size:13px;line-height:2;color:var(--text-muted);margin-top:12px;"
+                          }
+                        }
+                      ],
+                      "css": {
+                        "base": "background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:26px;box-shadow:var(--shadow-card);transition:transform .25s ease,border-color .25s ease;"
+                      }
+                    },
+                    {
+                      "id": "tech-dotnet",
+                      "tag": "div",
+                      "classList": ["blk-tech-dotnet"],
+                      "canHaveChild": true,
+                      "children": [
+                        {
+                          "id": "tech-dotnet-name",
+                          "tag": "h3",
+                          "classList": ["blk-tech-dotnet-name"],
+                          "content": ".NET 10",
+                          "css": {
+                            "base": "font-size:24px;font-weight:900;color:var(--primary);"
+                          }
+                        },
+                        {
+                          "id": "tech-dotnet-description",
+                          "tag": "p",
+                          "classList": ["blk-tech-dotnet-description"],
+                          "content": "زیرساخت قدرتمند سمت سرور",
+                          "css": {
+                            "base": "font-size:13px;line-height:2;color:var(--text-muted);margin-top:12px;"
+                          }
+                        }
+                      ],
+                      "css": {
+                        "base": "background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:26px;box-shadow:var(--shadow-card);transition:transform .25s ease,border-color .25s ease;"
+                      }
+                    },
+                    {
+                      "id": "tech-ssr",
+                      "tag": "div",
+                      "classList": ["blk-tech-ssr"],
+                      "canHaveChild": true,
+                      "children": [
+                        {
+                          "id": "tech-ssr-name",
+                          "tag": "h3",
+                          "classList": ["blk-tech-ssr-name"],
+                          "content": "SSR",
+                          "css": {
+                            "base": "font-size:24px;font-weight:900;color:var(--primary);"
+                          }
+                        },
+                        {
+                          "id": "tech-ssr-description",
+                          "tag": "p",
+                          "classList": ["blk-tech-ssr-description"],
+                          "content": "رندر سمت سرور برای صفحات وب",
+                          "css": {
+                            "base": "font-size:13px;line-height:2;color:var(--text-muted);margin-top:12px;"
+                          }
+                        }
+                      ],
+                      "css": {
+                        "base": "background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:26px;box-shadow:var(--shadow-card);transition:transform .25s ease,border-color .25s ease;"
+                      }
+                    },
+                    {
+                      "id": "tech-seo",
+                      "tag": "div",
+                      "classList": ["blk-tech-seo"],
+                      "canHaveChild": true,
+                      "children": [
+                        {
+                          "id": "tech-seo-name",
+                          "tag": "h3",
+                          "classList": ["blk-tech-seo-name"],
+                          "content": "SEO Ready",
+                          "css": {
+                            "base": "font-size:24px;font-weight:900;color:var(--primary);"
+                          }
+                        },
+                        {
+                          "id": "tech-seo-description",
+                          "tag": "p",
+                          "classList": ["blk-tech-seo-description"],
+                          "content": "ساختار مناسب برای موتورهای جست‌وجو",
+                          "css": {
+                            "base": "font-size:13px;line-height:2;color:var(--text-muted);margin-top:12px;"
+                          }
+                        }
+                      ],
+                      "css": {
+                        "base": "background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:26px;box-shadow:var(--shadow-card);transition:transform .25s ease,border-color .25s ease;"
+                      }
+                    }
+                  ],
+                  "css": {
+                    "base": "max-width:1100px;margin:45px auto 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;"
+                  }
+                }
+              ],
+              "css": {
+                "base": "padding:95px 5%;background:var(--surface);"
+              }
+            },
+            {
+              "id": "process-section",
+              "tag": "section",
+              "classList": ["blk-process-section"],
+              "canHaveChild": true,
+              "children": [
+                {
+                  "id": "process-eyebrow",
+                  "tag": "p",
+                  "classList": ["blk-process-eyebrow"],
+                  "content": "HOW WE WORK",
+                  "css": {
+                    "base": "font-size:12px;letter-spacing:2px;color:var(--primary);font-weight:800;text-align:center;"
+                  }
+                },
+                {
+                  "id": "process-title",
+                  "tag": "h2",
+                  "classList": ["blk-process-title"],
+                  "content": "از ایده تا راه‌اندازی، قدم‌به‌قدم.",
+                  "css": {
+                    "base": "font-size:clamp(30px,4vw,44px);font-weight:900;text-align:center;color:var(--text);margin:18px auto 50px;"
+                  }
+                },
+                {
+                  "id": "process-grid",
+                  "tag": "div",
+                  "classList": ["blk-process-grid"],
+                  "canHaveChild": true,
+                  "children": [
+                    {
+                      "id": "step-01",
+                      "tag": "div",
+                      "classList": ["blk-step-01"],
+                      "canHaveChild": true,
+                      "children": [
+                        {
+                          "id": "step-01-number",
+                          "tag": "p",
+                          "classList": ["blk-step-01-number"],
+                          "content": "01",
+                          "css": {
+                            "base": "font-size:14px;font-weight:900;color:var(--primary);"
+                          }
+                        },
+                        {
+                          "id": "step-01-title",
+                          "tag": "h3",
+                          "classList": ["blk-step-01-title"],
+                          "content": "شناخت نیاز",
+                          "css": {
+                            "base": "font-size:19px;font-weight:800;color:var(--text);margin:18px 0 10px;"
+                          }
+                        },
+                        {
+                          "id": "step-01-description",
+                          "tag": "p",
+                          "classList": ["blk-step-01-description"],
+                          "content": "اهداف، مخاطبان و نیازهای کسب‌وکار را مشخص می‌کنیم.",
+                          "css": {
+                            "base": "font-size:13px;line-height:2;color:var(--text-muted);"
+                          }
+                        }
+                      ],
+                      "css": {
+                        "base": "background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:26px;box-shadow:var(--shadow-card);transition:transform .25s ease,border-color .25s ease;"
+                      }
+                    },
+                    {
+                      "id": "step-02",
+                      "tag": "div",
+                      "classList": ["blk-step-02"],
+                      "canHaveChild": true,
+                      "children": [
+                        {
+                          "id": "step-02-number",
+                          "tag": "p",
+                          "classList": ["blk-step-02-number"],
+                          "content": "02",
+                          "css": {
+                            "base": "font-size:14px;font-weight:900;color:var(--primary);"
+                          }
+                        },
+                        {
+                          "id": "step-02-title",
+                          "tag": "h3",
+                          "classList": ["blk-step-02-title"],
+                          "content": "طراحی تجربه",
+                          "css": {
+                            "base": "font-size:19px;font-weight:800;color:var(--text);margin:18px 0 10px;"
+                          }
+                        },
+                        {
+                          "id": "step-02-description",
+                          "tag": "p",
+                          "classList": ["blk-step-02-description"],
+                          "content": "ساختار صفحات، مسیر کاربر و هویت بصری را شکل می‌دهیم.",
+                          "css": {
+                            "base": "font-size:13px;line-height:2;color:var(--text-muted);"
+                          }
+                        }
+                      ],
+                      "css": {
+                        "base": "background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:26px;box-shadow:var(--shadow-card);transition:transform .25s ease,border-color .25s ease;"
+                      }
+                    },
+                    {
+                      "id": "step-03",
+                      "tag": "div",
+                      "classList": ["blk-step-03"],
+                      "canHaveChild": true,
+                      "children": [
+                        {
+                          "id": "step-03-number",
+                          "tag": "p",
+                          "classList": ["blk-step-03-number"],
+                          "content": "03",
+                          "css": {
+                            "base": "font-size:14px;font-weight:900;color:var(--primary);"
+                          }
+                        },
+                        {
+                          "id": "step-03-title",
+                          "tag": "h3",
+                          "classList": ["blk-step-03-title"],
+                          "content": "توسعه وب‌سایت",
+                          "css": {
+                            "base": "font-size:19px;font-weight:800;color:var(--text);margin:18px 0 10px;"
+                          }
+                        },
+                        {
+                          "id": "step-03-description",
+                          "tag": "p",
+                          "classList": ["blk-step-03-description"],
+                          "content": "طرح را به یک وب‌سایت واکنش‌گرا و کاربردی تبدیل می‌کنیم.",
+                          "css": {
+                            "base": "font-size:13px;line-height:2;color:var(--text-muted);"
+                          }
+                        }
+                      ],
+                      "css": {
+                        "base": "background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:26px;box-shadow:var(--shadow-card);transition:transform .25s ease,border-color .25s ease;"
+                      }
+                    },
+                    {
+                      "id": "step-04",
+                      "tag": "div",
+                      "classList": ["blk-step-04"],
+                      "canHaveChild": true,
+                      "children": [
+                        {
+                          "id": "step-04-number",
+                          "tag": "p",
+                          "classList": ["blk-step-04-number"],
+                          "content": "04",
+                          "css": {
+                            "base": "font-size:14px;font-weight:900;color:var(--primary);"
+                          }
+                        },
+                        {
+                          "id": "step-04-title",
+                          "tag": "h3",
+                          "classList": ["blk-step-04-title"],
+                          "content": "تحویل و پشتیبانی",
+                          "css": {
+                            "base": "font-size:19px;font-weight:800;color:var(--text);margin:18px 0 10px;"
+                          }
+                        },
+                        {
+                          "id": "step-04-description",
+                          "tag": "p",
+                          "classList": ["blk-step-04-description"],
+                          "content": "پس از بررسی نهایی، سایت را آماده استفاده و توسعه می‌کنیم.",
+                          "css": {
+                            "base": "font-size:13px;line-height:2;color:var(--text-muted);"
+                          }
+                        }
+                      ],
+                      "css": {
+                        "base": "background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:26px;box-shadow:var(--shadow-card);transition:transform .25s ease,border-color .25s ease;"
+                      }
+                    }
+                  ],
+                  "css": {
+                    "base": "max-width:1240px;margin:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;"
+                  }
+                }
+              ],
+              "css": {
+                "base": "padding:100px 5%;background:var(--background);"
+              }
+            },
+            {
+              "id": "contact-section",
+              "tag": "section",
+              "classList": ["blk-contact-section"],
+              "canHaveChild": true,
+              "children": [
+                {
+                  "id": "contact-panel",
+                  "tag": "div",
+                  "classList": ["blk-contact-panel"],
+                  "canHaveChild": true,
+                  "children": [
+                    {
+                      "id": "contact-eyebrow",
+                      "tag": "p",
+                      "classList": ["blk-contact-eyebrow"],
+                      "content": "LET'S CREATE SOMETHING GREAT",
+                      "css": {
+                        "base": "font-size:12px;letter-spacing:2px;color:var(--accent);font-weight:800;"
+                      }
+                    },
+                    {
+                      "id": "contact-title",
+                      "tag": "h2",
+                      "classList": ["blk-contact-title"],
+                      "content": "ایده‌ای داری؟ بیایید آن را به واقعیت تبدیل کنیم.",
+                      "css": {
+                        "base": "font-size:clamp(32px,4.5vw,54px);font-weight:900;line-height:1.4;color:white;margin:18px auto;"
+                      }
+                    },
+                    {
+                      "id": "contact-description",
+                      "tag": "p",
+                      "classList": ["blk-contact-description"],
+                      "content": "برای شروع، درباره کسب‌وکارت و چیزی که در ذهن داری با ما صحبت کن.",
+                      "css": {
+                        "base": "font-size:15px;line-height:2;color:rgba(255,255,255,.75);"
+                      }
+                    },
+                    {
+                      "id": "contact-button",
+                      "tag": "a",
+                      "classList": ["blk-contact-button"],
+                      "content": "برای شروع گفتگو آماده‌ام  ←",
+                      "css": {
+                        "base": "display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 24px;border-radius:999px;font-size:14px;font-weight:700;text-decoration:none;transition:all .25s ease;background:var(--primary);color:white;box-shadow:0 8px 25px var(--primary-shadow);"
+                      },
+                      "options": {
+                        "attributes": {
+                          "href": "mailto:hello@example.com"
+                        }
+                      }
+                    },
+                    {
+                      "id": "contact-note",
+                      "tag": "p",
+                      "classList": ["blk-contact-note"],
+                      "content": "hello@example.com",
+                      "css": {
+                        "base": "font-size:13px;color:rgba(255,255,255,.65);margin-top:20px;"
+                      }
+                    }
+                  ],
+                  "css": {
+                    "base": "max-width:1240px;margin:auto;text-align:center;padding:85px 30px;border-radius:32px;background:var(--contact-background);overflow:hidden;"
+                  }
+                }
+              ],
+              "css": {
+                "base": "padding:80px 5%;background:var(--background);"
+              }
+            }
+          ],
+          "css": {
+            "base": "width:100%;overflow:hidden;"
+          }
+        },
+        {
+          "id": "nova-footer",
+          "tag": "footer",
+          "classList": ["blk-nova-footer"],
+          "canHaveChild": true,
+          "children": [
+            {
+              "id": "footer-inner",
+              "tag": "div",
+              "classList": ["blk-footer-inner"],
+              "canHaveChild": true,
+              "children": [
+                {
+                  "id": "footer-brand",
+                  "tag": "div",
+                  "classList": ["blk-footer-brand"],
+                  "canHaveChild": true,
+                  "children": [
+                    {
+                      "id": "footer-logo",
+                      "tag": "div",
+                      "classList": ["blk-footer-logo"],
+                      "content": "NOVA",
+                      "css": {
+                        "base": "font-size:28px;font-weight:900;letter-spacing:-1px;color:var(--text);"
+                      }
+                    },
+                    {
+                      "id": "footer-description",
+                      "tag": "p",
+                      "classList": ["blk-footer-description"],
+                      "content": "ایده‌های شما، تجربه‌های دیجیتال متفاوت.",
+                      "css": {
+                        "base": "font-size:13px;line-height:2;color:var(--text-muted);"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "footer-links",
+                  "tag": "div",
+                  "classList": ["blk-footer-links"],
+                  "canHaveChild": true,
+                  "children": [
+                    {
+                      "id": "footer-link-services",
+                      "tag": "a",
+                      "classList": ["blk-footer-link-services"],
+                      "content": "خدمات",
+                      "css": {
+                        "base": "color:var(--text-muted);text-decoration:none;font-size:13px;"
+                      },
+                      "options": {
+                        "attributes": {
+                          "href": "#services"
+                        }
+                      }
+                    },
+                    {
+                      "id": "footer-link-work",
+                      "tag": "a",
+                      "classList": ["blk-footer-link-work"],
+                      "content": "نمونه‌کارها",
+                      "css": {
+                        "base": "color:var(--text-muted);text-decoration:none;font-size:13px;"
+                      },
+                      "options": {
+                        "attributes": {
+                          "href": "#portfolio"
+                        }
+                      }
+                    },
+                    {
+                      "id": "footer-link-contact",
+                      "tag": "a",
+                      "classList": ["blk-footer-link-contact"],
+                      "content": "تماس با ما",
+                      "css": {
+                        "base": "color:var(--text-muted);text-decoration:none;font-size:13px;"
+                      },
+                      "options": {
+                        "attributes": {
+                          "href": "#contact"
+                        }
+                      }
+                    }
+                  ],
+                  "css": {
+                    "base": "display:flex;flex-wrap:wrap;gap:25px;"
+                  }
+                }
+              ],
+              "css": {
+                "base": "max-width:1240px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:30px;"
+              }
+            },
+            {
+              "id": "footer-bottom",
+              "tag": "div",
+              "classList": ["blk-footer-bottom"],
+              "canHaveChild": true,
+              "children": [
+                {
+                  "id": "footer-copyright",
+                  "tag": "p",
+                  "classList": ["blk-footer-copyright"],
+                  "content": "© NOVA Studio — تمامی حقوق محفوظ است.",
+                  "css": {
+                    "base": "font-size:12px;color:var(--text-soft);"
+                  }
+                },
+                {
+                  "id": "footer-made",
+                  "tag": "p",
+                  "classList": ["blk-footer-made"],
+                  "content": "Designed with purpose.",
+                  "css": {
+                    "base": "font-size:12px;color:var(--text-soft);"
+                  }
+                }
+              ],
+              "css": {
+                "base": "max-width:1240px;margin:35px auto 0;padding-top:22px;border-top:1px solid var(--border);display:flex;justify-content:space-between;gap:20px;"
+              }
+            }
+          ],
+          "css": {
+            "base": "padding:55px 5%;background:var(--surface);"
+          }
+        }
+      ],
+      "footerItems": []
+    }
+  ],
+  "styles": [
+    {
+      "name": "nova-theme.css",
+      "data": "\n@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');\n\n:root {\n  --primary: #635bff;\n  --primary-shadow: rgba(99,91,255,.24);\n  --accent: #b9f36a;\n  --background: #f8f9fc;\n  --surface: #ffffff;\n  --text: #15172a;\n  --text-muted: #72778a;\n  --text-soft: #999daf;\n  --border: #e9eaf1;\n  --header-bg: rgba(255,255,255,.92);\n  --hero-background: #f4f3ff;\n  --glass: rgba(255,255,255,.88);\n  --glass-border: rgba(255,255,255,.65);\n  --contact-background: linear-gradient(125deg,#25234f,#5148c9);\n  --radius-lg: 24px;\n  --shadow-card: 0 15px 45px rgba(28,32,75,.055);\n  --container-max: 1240px;\n  font-family: 'Vazirmatn', sans-serif;\n  color-scheme: light;\n}\n\n* {\n  box-sizing: border-box;\n}\n\nhtml {\n  scroll-behavior: smooth;\n  scroll-padding-top: 30px;\n}\n\nbody {\n  margin: 0;\n  direction: rtl;\n  background: var(--background);\n  color: var(--text);\n  font-family: 'Vazirmatn', sans-serif;\n  line-height: 1.8;\n}\n\na {\n  cursor: pointer;\n}\n\na:focus-visible {\n  outline: 3px solid var(--primary);\n  outline-offset: 4px;\n}\n\n.blk-nova-header {\n  position: sticky !important;\n  top: 0;\n}\n\n.blk-services-grid > *,\n.blk-technology-grid > *,\n.blk-process-grid > * {\n  min-width: 0;\n}\n\n.blk-hero-visual {\n  isolation: isolate;\n}\n\n.blk-hero-floating-card {\n  z-index: 2;\n}\n\n.blk-portfolio-grid article img {\n  transition: transform .5s cubic-bezier(.2,.7,.2,1);\n}\n\n.blk-portfolio-grid article:hover img {\n  transform: scale(1.055);\n}\n\n.blk-services-grid > *:hover,\n.blk-process-grid > *:hover {\n  transform: translateY(-6px);\n  border-color: var(--primary);\n}\n\n.blk-header-inner nav a:hover,\n.blk-footer-links a:hover {\n  color: var(--primary) !important;\n}\n\n.blk-contact-button {\n  background: var(--accent) !important;\n  color: #20213c !important;\n}\n\n@media (prefers-color-scheme: dark) {\n  :root {\n    --background: #10111b;\n    --surface: #171925;\n    --text: #f3f3fb;\n    --text-muted: #a4a7bb;\n    --text-soft: #777c92;\n    --border: #292c3d;\n    --header-bg: rgba(17,18,29,.94);\n    --hero-background: #19182c;\n    --glass: rgba(28,29,44,.91);\n    --glass-border: rgba(255,255,255,.1);\n    --contact-background: linear-gradient(125deg,#211f48,#38318f);\n    --shadow-card: 0 15px 45px rgba(0,0,0,.18);\n    color-scheme: dark;\n  }\n}\n\n@media (max-width: 1199.98px) {\n  .blk-hero-grid {\n    gap: 35px !important;\n  }\n\n  .blk-services-grid,\n  .blk-technology-grid,\n  .blk-process-grid {\n    grid-template-columns: repeat(2,minmax(0,1fr)) !important;\n  }\n\n  .blk-platform-layout {\n    gap: 35px !important;\n  }\n}\n\n@media (max-width: 991.98px) {\n  .blk-header-inner {\n    flex-wrap: wrap;\n  }\n\n  .blk-header-inner nav {\n    order: 3;\n    width: 100%;\n    justify-content: center;\n    flex-wrap: wrap;\n    gap: 20px;\n  }\n\n  .blk-hero-grid,\n  .blk-platform-layout {\n    grid-template-columns: 1fr !important;\n  }\n\n  .blk-hero-copy {\n    order: 1;\n  }\n\n  .blk-hero-visual {\n    order: 2;\n  }\n\n  .blk-hero-visual,\n  .blk-hero-photo {\n    min-height: 390px !important;\n  }\n\n  .blk-portfolio-grid {\n    grid-template-columns: repeat(2,minmax(0,1fr)) !important;\n  }\n}\n\n@media (max-width: 767.98px) {\n  .blk-nova-header {\n    padding: 14px 18px !important;\n  }\n\n  .blk-header-inner {\n    gap: 12px !important;\n  }\n\n  .blk-header-inner nav {\n    gap: 14px;\n    justify-content: flex-start;\n    overflow-x: auto;\n    flex-wrap: nowrap;\n    padding: 8px 0;\n  }\n\n  .blk-header-inner nav a {\n    white-space: nowrap;\n    font-size: 12px !important;\n  }\n\n  .blk-header-inner > a:last-child {\n    padding: 10px 15px !important;\n    font-size: 12px !important;\n  }\n\n  .blk-hero-section,\n  .blk-services-section,\n  .blk-portfolio-section,\n  .blk-platform-section,\n  .blk-technology-section,\n  .blk-process-section {\n    padding: 65px 18px !important;\n  }\n\n  .blk-hero-grid {\n    gap: 32px !important;\n  }\n\n  .blk-hero-title {\n    font-size: 42px !important;\n    letter-spacing: -1.5px !important;\n  }\n\n  .blk-hero-visual,\n  .blk-hero-photo {\n    min-height: 320px !important;\n  }\n\n  .blk-hero-floating-card {\n    right: 12px !important;\n    bottom: 12px !important;\n    width: min(240px,85%) !important;\n  }\n\n  .blk-services-grid,\n  .blk-technology-grid,\n  .blk-process-grid,\n  .blk-portfolio-grid {\n    grid-template-columns: 1fr !important;\n  }\n\n  .blk-portfolio-heading {\n    align-items: flex-start !important;\n    flex-direction: column !important;\n  }\n\n  .blk-platform-features {\n    grid-template-columns: 1fr !important;\n  }\n\n  .blk-contact-section {\n    padding: 45px 18px !important;\n  }\n\n  .blk-contact-panel {\n    padding: 55px 20px !important;\n  }\n\n  .blk-footer-inner,\n  .blk-footer-bottom {\n    align-items: flex-start !important;\n    flex-direction: column !important;\n  }\n}\n\n@media (max-width: 360px) {\n  .blk-hero-title {\n    font-size: 35px !important;\n  }\n\n  .blk-hero-actions {\n    flex-direction: column !important;\n    width: 100%;\n  }\n\n  .blk-hero-actions a {\n    width: 100%;\n  }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  *,\n  *::before,\n  *::after {\n    scroll-behavior: auto !important;\n    animation-duration: .01ms !important;\n    animation-iteration-count: 1 !important;\n    transition-duration: .01ms !important;\n  }\n}\n"
+    }
+  ],
+  "cssVariables": [
+    {
+      "type": "Color",
+      "name": "primary",
+      "value": "#635bff"
+    },
+    {
+      "type": "Color",
+      "name": "accent",
+      "value": "#b9f36a"
+    },
+    {
+      "type": "Color",
+      "name": "background",
+      "value": "#f8f9fc"
+    },
+    {
+      "type": "Color",
+      "name": "surface",
+      "value": "#ffffff"
+    },
+    {
+      "type": "Color",
+      "name": "text",
+      "value": "#15172a"
+    },
+    {
+      "type": "Color",
+      "name": "text-muted",
+      "value": "#72778a"
+    },
+    {
+      "type": "Color",
+      "name": "border",
+      "value": "#e9eaf1"
+    },
+    {
+      "type": "Gradient",
+      "name": "contact-background",
+      "value": "linear-gradient(125deg,#25234f,#5148c9)"
+    },
+    {
+      "type": "Text",
+      "name": "font-family",
+      "value": "'Vazirmatn', sans-serif"
+    },
+    {
+      "type": "Number",
+      "name": "container-max",
+      "value": "1240px"
+    },
+    {
+      "type": "Number",
+      "name": "section-y",
+      "value": "100px"
+    },
+    {
+      "type": "Number",
+      "name": "radius-lg",
+      "value": "24px"
+    },
+    {
+      "type": "Text",
+      "name": "shadow-card",
+      "value": "0 15px 45px rgba(28,32,75,.055)"
+    }
+  ]
+}

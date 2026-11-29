@@ -196,12 +196,13 @@ export class PagePreviewService {
 
     // ۲. اضافه کردن استایل‌های سفارشی preview
     const style = targetDoc.createElement('style');
+    const orientation = this.data.config.orientation?.toLowerCase() ?? 'portrait';
     style.innerHTML = `
       body { margin: 0; padding: 0; overflow: auto; }
       @page {
         margin: 0px 0px 20px 0px;
-        size: ${this.data.config.size} ${this.data.config.orientation.toLowerCase()};
-        orientation: ${this.data.config.orientation}; 
+        size: ${this.data.config.size} ${orientation};
+        orientation: ${orientation}; 
       }
         ${this.copyAllStyles()}
     `;
@@ -442,8 +443,8 @@ export class PagePreviewService {
     style.innerHTML = `
        @page {
         margin: 0px 0px 20px 0px;
-        size: ${size}  ${orientation.toLowerCase()};
-        orientation: ${orientation}; 
+        size: ${size}  ${orientation?.toLowerCase() ?? 'portrait'};
+        orientation: ${orientation ?? 'Portrait'}; 
       }
     `;
     this.doc.head.appendChild(style);
