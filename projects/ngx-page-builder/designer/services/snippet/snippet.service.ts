@@ -65,8 +65,8 @@ export class PBSnippetService {
     return this.snippetStore.getAllSnippets(filter);
   }
 
-  deleteSnippet(item: ISnippet, index: number): Promise<boolean> {
-    return this.snippetStore.deleteSnippet(item, index);
+  deleteSnippet(cat: ISnippetList, item: ISnippet, index: number): Promise<boolean> {
+    return this.snippetStore.deleteSnippet(cat, item, index);
   }
 
   /** یک کپی مستقل از snippet را به صفحه اضافه می‌کند (داخل بلاک انتخاب‌شده، یا انتهای صفحه) */

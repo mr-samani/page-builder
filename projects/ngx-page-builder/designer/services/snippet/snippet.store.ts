@@ -4,7 +4,7 @@ import { filterTreeList } from 'ngx-page-builder/core';
 export interface ISnippetStore {
   save(snippet: ISnippet): void | Promise<void>;
   getAllSnippets(filter?: string): Promise<ISnippetList[]>;
-  deleteSnippet(item: ISnippet, index: number): Promise<boolean>;
+  deleteSnippet(cat: ISnippetList, item: ISnippet, index: number): Promise<boolean>;
 }
 
 export class SnippetStore implements ISnippetStore {
@@ -33,9 +33,12 @@ export class SnippetStore implements ISnippetStore {
     });
   }
 
-  deleteSnippet(item: ISnippet, index: number): Promise<boolean> {
+  deleteSnippet(cat: ISnippetList, item: ISnippet, index: number): Promise<boolean> {
     return new Promise<boolean>((resolve, reject) => {
-      this._snippets.splice(index, 1);
+      const finded = this._snippets.find((x) => x.category == cat.category);
+      if (finded) {
+        finded.items.splice(index, 1);
+      }
       resolve(true);
     });
   }

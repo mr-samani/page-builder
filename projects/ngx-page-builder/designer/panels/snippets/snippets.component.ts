@@ -7,6 +7,7 @@ import { CommonModule } from '@angular/common';
 import { ISnippet, LibConsts, type ISnippetList } from 'ngx-page-builder/core';
 import { Notify } from 'ngx-kit/notify';
 import { PbPanel } from '../panel.layout';
+import { MSG } from 'ngx-kit/message';
 
 @Component({
   selector: 'app-snippets',
@@ -55,19 +56,23 @@ export class SnippetsComponent implements OnInit {
     this.snippetService.addToForm(snippet).catch((err) => Notify.error(err instanceof Error ? err.message : err));
   }
 
-  deleteItem(item: ISnippet, index: number) {
-    item.loading = true;
-    this.snippetService
-      .deleteSnippet(item, index)
-      .finally(() => (item.loading = false))
-      .then((p) => {
-        if (p) {
-          this.snippets.splice(index, 1);
-        }
-        this.chdr.detectChanges();
-      })
-      .catch((error) => {
-        Notify.error(error);
-      });
+  deleteItem(cat: ISnippetList, item: ISnippet, index: number) {
+    MSG.question('Are you sure for DELETE?', item.name).afterClose.subscribe((r) => {
+      if (r.isConfirmed) {
+        item.loading = true;
+        this.snippetService
+          .deleteSnippet(cat, item, index)
+          .finally(() => (item.loading = false))
+          .then((p) => {
+            if (p) {
+              cat.items.splice(index, 1);
+            }
+            this.chdr.detectChanges();
+          })
+          .catch((error) => {
+            Notify.error(error);
+          });
+      }
+    });
   }
 }

@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { Notify } from 'ngx-kit/notify';
 import { ISnippetList, ISnippet, filterTreeList } from 'ngx-page-builder/core';
 import { ISnippetStore } from 'ngx-page-builder/designer';
 
@@ -9,7 +10,13 @@ export class SnippetService implements ISnippetStore {
   private _snippets: ISnippetList[] = [];
 
   constructor() {
-    this._snippets = JSON.parse(localStorage.getItem('snippets') || '[]') || [];
+    try {
+      this._snippets = JSON.parse(localStorage.getItem('snippets') || '[]') || [];
+    } catch (error) {
+      this._snippets = [];
+      console.error(error);
+      Notify.error('Error on parse Snippets from localstorage!');
+    }
   }
 
   getAllSnippets(filter: string): Promise<ISnippetList[]> {
@@ -31,9 +38,12 @@ export class SnippetService implements ISnippetStore {
     localStorage.setItem('snippets', JSON.stringify(this._snippets));
   }
 
-  deleteSnippet(item: ISnippet, index: number): Promise<boolean> {
+  deleteSnippet(cat: ISnippetList, item: ISnippet, index: number): Promise<boolean> {
     return new Promise<boolean>((resolve, reject) => {
-      this._snippets.splice(index, 1);
+      const finded = this._snippets.find((x) => x.category == cat.category);
+      if (finded) {
+        finded.items.splice(index, 1);
+      }
       localStorage.setItem('snippets', JSON.stringify(this._snippets));
       resolve(true);
     });

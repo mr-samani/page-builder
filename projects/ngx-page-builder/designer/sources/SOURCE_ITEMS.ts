@@ -122,7 +122,7 @@ export const SOURCE_ITEMS: SourceItem[] = [
 
   // Media
   htmlBlock('img', 'Image', 'media', 'img', 'Responsive-ready image with lazy loading and alt text.', {
-    options: { attributes: { src: 'assets/default-image.png', alt: 'Image description', loading: 'lazy' } },
+    options: { attributes: { src: 'assets/default-image.jpg', alt: 'Image description', loading: 'lazy' } },
     settings: [
       { name: 'src', title: 'Image URL', type: 'url', group: 'Image', fullWidth: true },
       { name: 'alt', title: 'Alternative text', type: 'text', group: 'Image', fullWidth: true },

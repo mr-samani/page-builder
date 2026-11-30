@@ -184,7 +184,7 @@ export const createListStarterItems = (): SourceItem[] =>
 
 export const FIGURE_STARTER_CHILDREN: SourceItem[] = [
   htmlBlock('img', 'Image', 'media', 'img', 'Image inside the figure.', {
-    options: { attributes: { src: 'assets/default-image.png', alt: 'Figure image', loading: 'lazy' } },
+    options: { attributes: { src: 'assets/default-image.jpg', alt: 'Figure image', loading: 'lazy' } },
     classList: ['img'],
   }),
   htmlBlock('figcaption', 'Figure Caption', 'media', 'paragraph', 'A caption for this image.', {
