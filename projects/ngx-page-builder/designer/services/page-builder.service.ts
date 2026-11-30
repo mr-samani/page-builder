@@ -587,7 +587,11 @@ export class PageBuilderService implements OnDestroy {
   selectBlock(c: PageItem, ev?: PointerEvent) {
     // console.log('click on block', c.el);
     ev?.stopPropagation();
-    //ev?.preventDefault();
+
+    if (['summary'].includes(c.tag) == false) {
+      ev?.preventDefault();
+    }
+
     if (this.activeEl() !== c) this.flushStyleChange();
     this.activeEl.set(c);
     this.onSelectBlock$.next({ ev: ev, item: c });
