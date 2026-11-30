@@ -1,26 +1,35 @@
-import { IPaginationSnippet, ISnippet } from 'ngx-page-builder/core';
+import { ISnippetList, ISnippet } from 'ngx-page-builder/core';
+import { filterTreeList } from 'ngx-page-builder/core';
 
 export interface ISnippetStore {
   save(snippet: ISnippet): void | Promise<void>;
-  getAllSnippets(take: number, skip: number, filter: string): Promise<IPaginationSnippet>;
+  getAllSnippets(filter?: string): Promise<ISnippetList[]>;
   deleteSnippet(item: ISnippet, index: number): Promise<boolean>;
 }
 
 export class SnippetStore implements ISnippetStore {
-  private _snippets: ISnippet[] = [];
+  private _snippets: ISnippetList[] = [];
 
   save(snippet: ISnippet) {
-    this._snippets.push(snippet);
+    const cat = this._snippets.find((x) => x.category == snippet.category);
+    if (cat) {
+      cat.items.push(snippet);
+    } else {
+      this._snippets.push({ category: snippet.category ?? 'Default', items: [snippet] });
+    }
   }
 
-  getAllSnippets(take: number, skip: number, filter: string): Promise<IPaginationSnippet> {
-    return new Promise<IPaginationSnippet>((resolve, reject) => {
-      const result = this._snippets.filter((x: ISnippet) => x.name.toLowerCase().includes(filter.toLowerCase()));
-      const list = result.slice(skip, skip + take);
-      resolve({
-        items: list,
-        total: result.length,
+  getAllSnippets(filter?: string): Promise<ISnippetList[]> {
+    return new Promise<ISnippetList[]>((resolve, reject) => {
+      if (filter == null || filter == undefined) {
+        resolve(this._snippets);
+        return;
+      }
+      const result = filterTreeList<ISnippetList, ISnippet>(this._snippets, {
+        childrenFilter: (x) => x.name?.toLowerCase()?.includes(filter?.toLowerCase()),
+        childrenKeyName: 'items',
       });
+      resolve(result);
     });
   }
 

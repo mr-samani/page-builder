@@ -6,7 +6,7 @@ import { NGX_PAGE_BUILDER_SNIPPET_STORE } from './snippet.token';
 import { ISnippetStore } from './snippet.store';
 import { preparePageItems } from '../../helper/prepare-page-builder-data';
 
-import { IPageItem, IPaginationSnippet, ISnippet, PageItem, deepCloneInstance } from 'ngx-page-builder/core';
+import { IPageItem, ISnippet, PageItem, deepCloneInstance, type ISnippetList } from 'ngx-page-builder/core';
 import { ClassManagerService } from '../class-manager.service';
 
 /** شکل ذخیره‌شده‌ی داخل ISnippet.data */
@@ -61,8 +61,8 @@ export class PBSnippetService {
     return this.snippetStore.save(snippet);
   }
 
-  getAllSnippets(take: number, skip: number, filter: string): Promise<IPaginationSnippet> {
-    return this.snippetStore.getAllSnippets(take, skip, filter);
+  getAllSnippets(filter?: string): Promise<ISnippetList[]> {
+    return this.snippetStore.getAllSnippets(filter);
   }
 
   deleteSnippet(item: ISnippet, index: number): Promise<boolean> {

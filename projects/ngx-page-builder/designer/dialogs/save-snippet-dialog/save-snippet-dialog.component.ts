@@ -17,6 +17,7 @@ import { Notify } from 'ngx-kit/notify';
 })
 export class SaveSnippetDialogComponent implements OnInit {
   name = '';
+  category = '';
   img = '';
 
   snippet?: ISnippet;
@@ -45,6 +46,7 @@ export class SaveSnippetDialogComponent implements OnInit {
         this.snippet = p;
         this.img = p.image;
         this.name = p.name;
+        this.category = p.category ?? '';
         this.loading = false;
         this.pb.showOutlines.set(tmpShowOutlines);
         this.chdr.detectChanges();
@@ -63,6 +65,7 @@ export class SaveSnippetDialogComponent implements OnInit {
     }
     if (!this.snippet || !this.name) return;
     this.snippet.name = this.name;
+    this.snippet.category = this.category;
     // save می‌تواند async باشد (ذخیره روی سرور)؛ تا موفق نشده دیالوگ بسته نمی‌شود
     Promise.resolve(this.snippetService.save(this.snippet))
       .then(() => this.dialogRef.close(true))

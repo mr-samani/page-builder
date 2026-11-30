@@ -19,51 +19,41 @@
       <loading [loading]="loading"></loading>
     </div>
   }
-  <details class="category" open>
-    <summary>
-      <span class="title">Category</span>
-      <ngx-icon class="category-chevron" icon="chevron-down" />
-    </summary>
+  @if (snippets.length == 0 && !loading) {
+    <p>No snippets yet!</p>
+  }
+  @for (cat of snippets; track $index; let i = $index) {
+    <details class="category" open>
+      <summary>
+        <span class="title">{{ cat.category }}</span>
+        <ngx-icon class="category-chevron" icon="chevron-down" />
+      </summary>
 
-    <div class="list-container">
-      @for (item of snippets; track $index; let i = $index) {
-        <div class="snippet-box" [title]="item.name">
-          <div class="screenshot-container">
-            @if (item.image) {
-              <img [src]="item.image" [alt]="item.name" class="screenshot" />
-            } @else {
-              <img src="assets/default-image.png" alt="no-image" class="screenshot" />
-            }
-          </div>
-          <div class="name">{{ item.name }}</div>
+      <div class="list-container">
+        @for (item of cat.items; track $index; let i = $index) {
+          <div class="snippet-box" [title]="item.name">
+            <div class="screenshot-container">
+              @if (item.image) {
+                <img [src]="item.image" [alt]="item.name" class="screenshot" />
+              } @else {
+                <img src="assets/default-image.png" alt="no-image" class="screenshot" />
+              }
+            </div>
+            <div class="name">{{ item.name }}</div>
 
-          <div class="options">
-            <button class="pb-btn" type="button" (click)="ok(item)">
-              <ngx-icon icon="plus" />
-            </button>
-            @if (canDeleteSnippet) {
-              <button class="pb-btn" type="button" (click)="deleteItem(item, i)">
-                <ngx-icon icon="trash" />
+            <div class="options">
+              <button class="pb-btn" type="button" (click)="ok(item)">
+                <ngx-icon icon="plus" />
               </button>
-            }
+              @if (canDeleteSnippet) {
+                <button class="pb-btn" type="button" (click)="deleteItem(item, i)">
+                  <ngx-icon icon="trash" />
+                </button>
+              }
+            </div>
           </div>
-        </div>
-      }
-
-      @if (snippets.length == 0 && !loading) {
-        <p>No snippets yet!</p>
-      }
-    </div>
-  </details>
-
-  <div class="pagination-container">
-    <span>Page {{ selectedPage + 1 | number }} from {{ total | number }}</span>
-    <ul class="pagination">
-      @for (p of pagination; track $index) {
-        <li (click)="changePage(p)" [class.active]="p == selectedPage">
-          {{ p + 1 }}
-        </li>
-      }
-    </ul>
-  </div>
+        }
+      </div>
+    </details>
+  }
 </pb-panel>

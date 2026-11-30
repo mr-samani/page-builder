@@ -3,6 +3,7 @@
  * Adding a snippet to a page inserts an independent copy of it.
  */
 export interface ISnippet {
+  category?: string;
   name: string;
   /** serialized block tree + its manual class styles (opaque to stores; save and return it as-is) */
   data: string;
@@ -11,7 +12,7 @@ export interface ISnippet {
   loading?: boolean;
 }
 
-export interface IPaginationSnippet {
+export interface ISnippetList {
   items: ISnippet[];
-  total: number;
+  category: string;
 }

@@ -52,6 +52,7 @@ export * from './utiles/randomNumber';
 export * from './utiles/rendering';
 export * from './utiles/sequentialGUID';
 export * from './utiles/filter-model';
+export * from './utiles/filter-tree';
 
 // Consts
 export * from './consts/ViewMode';

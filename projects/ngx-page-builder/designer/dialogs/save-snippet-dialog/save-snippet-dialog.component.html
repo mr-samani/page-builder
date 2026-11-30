@@ -1,11 +1,21 @@
 <div ngxDialogHeader [showCloseButton]="true">Save as Snippet</div>
 <div ngxDialogBody>
-  <div class="pb-form-field">
-    <label for="name">Name</label>
-    <input id="name" name="name" [(ngModel)]="name" #nameInput="ngModel" required (keydown.enter)="ok($event)" />
-    @if (nameInput.hasError('required')) {
-      <p class="text-danger">Name is required for snippet</p>
-    }
+  <div class="pb-row">
+    <div class="pb-form-field">
+      <label for="name">Name</label>
+      <input id="name" name="name" [(ngModel)]="name" #nameInput="ngModel" required />
+      @if (nameInput.hasError('required')) {
+        <p class="text-danger">Name is required for snippet</p>
+      }
+    </div>
+
+    <div class="pb-form-field">
+      <label for="category">Category</label>
+      <input id="category" name="category" [(ngModel)]="category" #categoryInput="ngModel" required />
+      @if (categoryInput.hasError('required')) {
+        <p class="text-danger">Category is required for snippet</p>
+      }
+    </div>
   </div>
 
   <div class="screenshot-container">
