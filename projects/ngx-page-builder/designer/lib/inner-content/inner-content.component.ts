@@ -23,6 +23,7 @@ import { PageBuilderService } from '../../services/page-builder.service';
 import { DragDropService } from 'ngx-kit/drag-resize';
 import { ALL_ICONS, provideIcons } from 'ngx-page-builder/icons';
 import { FocusContext, PageBuilderShortcutService } from '../../services/shortcut.service';
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 
 const MIN_SCALE = 0.1;
 const THUMB_MIN_HEIGHT = 32;
@@ -257,6 +258,9 @@ export class InnerContentComponent extends PageBuilderBaseComponent implements O
     // create new Angular Application Instance
     const app = await createApplication({
       providers: [
+        // مهم: فعال‌سازی HttpClient در Application مستقل
+        provideHttpClient(withInterceptorsFromDi()),
+
         provideIcons(ALL_ICONS),
         // خیلی مهم:
         // Angular را مجبور می‌کنیم DOCUMENT را
