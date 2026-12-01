@@ -125,8 +125,8 @@ export class PageBuilderService implements OnDestroy {
     this.cls.initialize();
   }
 
-  new() {
-    this.reset();
+  async new() {
+    await this.reset();
   }
 
   updateChangeDetection(data: PageItemChange) {

@@ -12,6 +12,7 @@ import {
   PendingTasks,
   input,
   effect,
+  type OnInit,
 } from '@angular/core';
 import { Notify } from 'ngx-kit/notify';
 
@@ -25,6 +26,7 @@ import {
   IPagebuilderOutput,
   applyBlockStylesToDocument,
 } from 'ngx-page-builder/core';
+import { ClassManagerService } from 'ngx-page-builder/designer/services/class-manager.service';
 
 @Component({
   standalone: true,
@@ -33,11 +35,12 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrls: ['./ngx-page-preview.component.scss', '../../../core/styles/paper.scss'],
 })
-export class NgxPagePreviewComponent implements AfterViewInit {
+export class NgxPagePreviewComponent implements AfterViewInit, OnInit {
   @Input() doc = inject(DOCUMENT);
 
   public readonly previewService = inject(PagePreviewService);
   private readonly dynamicDataService = inject(DynamicDataService);
+  private readonly cls = inject(ClassManagerService);
   private readonly pendingTasks = inject(PendingTasks);
   isPrintPage = false;
   @Input('dynamicData') set setDynamicData(val: DynamicDataStructure[]) {
@@ -58,7 +61,7 @@ export class NgxPagePreviewComponent implements AfterViewInit {
     return LibPreviewConsts.viewMode;
   }
 
-  private paper = viewChild<ElementRef<HTMLElement>>('paper');
+  private paper = viewChild.required<ElementRef<HTMLElement>>('paper');
 
   constructor(
     private renderer: Renderer2,
@@ -74,7 +77,9 @@ export class NgxPagePreviewComponent implements AfterViewInit {
       this.load(d);
     });
   }
-
+  ngOnInit(): void {
+    this.cls.initialize(this.paper().nativeElement);
+  }
   ngAfterViewInit() {
     if (this.doc) {
       this.renderer.listen(this.doc, 'beforeprint', this.onBeforePrint.bind(this));

@@ -96,9 +96,6 @@ export class ClassManagerService {
 
   private isInitialized = false;
 
-  /** iframe محتوای صفحه‌ساز — باید قبل از initialize() لود شده باشد */
-  private iframe?: HTMLIFrameElement | null;
-
   /** کلاس‌های سفارشی کاربر (از addCssFile) — کلید = selector نرمال‌شده */
   private rulesMap = new Map<string, { rule: CSSStyleRule; fileId: string }>();
 
@@ -178,26 +175,25 @@ export class ClassManagerService {
    * اتصال سرویس به iframe محتوا.
    * چون iframe ممکنه هنوز لود نشده باشه، منتظر رویداد load می‌مانیم.
    */
-  public setIframe(iframe: HTMLIFrameElement): void {
-    this.iframe = iframe;
-    const ready = iframe.contentDocument && iframe.contentDocument.readyState !== 'loading';
+  public setFrame(el: HTMLElement): void {
+    const ready = el.ownerDocument && el.ownerDocument.readyState !== 'loading';
     if (ready) {
-      this.initialize();
+      this.initialize(el);
     } else {
-      iframe.addEventListener(
+      el.addEventListener(
         'load',
         () => {
-          this.initialize();
+          this.initialize(el);
         },
         { once: true },
       );
     }
   }
 
-  public initialize(): void {
+  public initialize(el?: HTMLElement): void {
     if (this.isInitialized) return;
 
-    const idoc = this.iframe?.contentDocument;
+    const idoc = el?.ownerDocument;
     if (!idoc) {
       console.warn('PageBuilder iframe document not ready');
       return;
@@ -1024,10 +1020,27 @@ export class ClassManagerService {
   }
 
   private normalizeSelector(selector: string): string {
-    if (!selector.startsWith('.') && !selector.startsWith('#') && !selector.includes('[')) {
-      return `.${selector}`;
+    const value = selector.trim();
+
+    if (!value) return value;
+
+    // Universal selector
+    if (value === '*') return '*';
+
+    // Already a valid CSS selector
+    if (
+      value.startsWith('.') ||
+      value.startsWith('#') ||
+      value.startsWith('[') ||
+      value.startsWith(':') ||
+      value.startsWith('*') ||
+      value.startsWith('@')
+    ) {
+      return value;
     }
-    return selector;
+
+    // Convert plain class name to class selector
+    return `.${value}`;
   }
 
   private styleObjectToString(styles: Partial<CSSStyleDeclaration>): string {

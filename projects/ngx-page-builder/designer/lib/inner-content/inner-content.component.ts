@@ -294,7 +294,7 @@ export class InnerContentComponent extends PageBuilderBaseComponent implements O
     this.iframeApp.bootstrap(BaseContentComponent, {
       hostElement: host,
     });
-    this.pb.cls.setIframe(iframe);
+    this.pb.cls.setFrame(iframe);
     this.updateBodyStyle();
     this.syncScaleVar(this.scale());
     this.loadJs();
