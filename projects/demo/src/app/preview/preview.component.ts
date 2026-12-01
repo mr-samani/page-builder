@@ -26,15 +26,15 @@ export class PreviewComponent implements OnInit {
 
   dynamicData = this.dynamicDatainitializer.DynamicData;
 
-  data?: IPagebuilderOutput;
+  data!: IPagebuilderOutput;
   chdr = inject(ChangeDetectorRef);
   filePicker = inject(FilePickerService);
   constructor() {}
 
   ngOnInit() {
-    // const savedData = localStorage.getItem('page') || '{}';
-    // const parsed = JSON.parse(savedData);
-    // this.data = parsed;
+    const savedData = localStorage.getItem('page') || '{}';
+    const parsed = JSON.parse(savedData);
+    this.data = parsed;
   }
 
   openFile() {

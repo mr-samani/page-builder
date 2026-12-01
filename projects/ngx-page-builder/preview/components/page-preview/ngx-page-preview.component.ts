@@ -10,7 +10,10 @@ import {
   viewChild,
   ChangeDetectionStrategy,
   PendingTasks,
+  input,
+  effect,
 } from '@angular/core';
+import { Notify } from 'ngx-kit/notify';
 
 import {
   validateViewMode,
@@ -20,7 +23,6 @@ import {
   DynamicDataService,
   DynamicDataStructure,
   IPagebuilderOutput,
-  PageBuilderConfig,
   applyBlockStylesToDocument,
 } from 'ngx-page-builder/core';
 
@@ -42,21 +44,8 @@ export class NgxPagePreviewComponent implements AfterViewInit {
     this.dynamicDataService.dynamicData = val;
     console.log('ngxPageBuilderDS', this.dynamicDataService.dynamicData);
   }
-  data: IPagebuilderOutput = {
-    config: new PageBuilderConfig(),
-    cssVariables: [],
-    data: [],
-    styles: [],
-  };
-  @Input('data') set setData(data: IPagebuilderOutput | undefined) {
-    this.data = data || {
-      config: new PageBuilderConfig(),
-      cssVariables: [],
-      data: [],
-      styles: [],
-    };
-    this.load();
-  }
+
+  readonly data = input.required<IPagebuilderOutput>();
 
   @Input({
     alias: 'viewMode',
@@ -74,7 +63,17 @@ export class NgxPagePreviewComponent implements AfterViewInit {
   constructor(
     private renderer: Renderer2,
     private chdRef: ChangeDetectorRef,
-  ) {}
+  ) {
+    effect(() => {
+      const d = this.data();
+      if (!d || !d.config || !d.data) {
+        console.warn('NgxPageBuilder', 'Input data not valid!');
+        Notify.error('Input data not valid!');
+        return;
+      }
+      this.load(d);
+    });
+  }
 
   ngAfterViewInit() {
     if (this.doc) {
@@ -103,22 +102,22 @@ export class NgxPagePreviewComponent implements AfterViewInit {
       this.doc.head.appendChild(j);
     }
     // لینک‌های Bootstrap همین‌جا اضافه شدند؛ استایل بلاک‌ها را دوباره به انتهای head می‌بریم تا اولویت را از دست ندهد
-    applyBlockStylesToDocument(this.doc, this.data.data, this.data.cssVariables);
+    applyBlockStylesToDocument(this.doc, this.data().data, this.data().cssVariables);
   }
 
   /**
    * رندر preview. داخل PendingTasks است تا سرور (SSR) و حالت zoneless قبل از تمام شدن رندر
    * (import() ی lazy ی کامپوننت‌ها، async ها) HTML را serialize نکنند.
    */
-  load() {
-    this.pendingTasks.run(() => this.render());
+  load(data: IPagebuilderOutput) {
+    this.pendingTasks.run(() => this.render(data));
   }
 
-  private async render() {
+  private async render(data: IPagebuilderOutput) {
     console.time('LoadPreview');
-
-    if (this.data.styles && Array.isArray(this.data.styles)) {
-      for (let f of this.data.styles) {
+    // console.log('preview data ', data);
+    if (data.styles && Array.isArray(data.styles)) {
+      for (let f of data.styles) {
         // getElementById: اسم فایل می‌تواند space یا نقطه داشته باشد و در selector ی `style#name` خطا می‌دهد
         this.doc.getElementById(f.name)?.remove();
 
@@ -132,7 +131,7 @@ export class NgxPagePreviewComponent implements AfterViewInit {
     //setTimeout(async () => {
     const pageContainer = this.paper()?.nativeElement;
     if (pageContainer) {
-      await this.previewService.initializePreview(pageContainer, this.data);
+      await this.previewService.initializePreview(pageContainer, data);
       pageContainer.classList.add(...this.previewService.containerClassName.split(' '));
     }
     // });

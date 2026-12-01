@@ -8,7 +8,7 @@ import { IPagebuilderOutput } from '../contracts/IPageBuilderOutput';
 import { IPageItem } from '../contracts/IPageItem';
 import { LibPreviewConsts } from '../consts/LibPreviewConsts';
 import { applyBlockStylesToDocument } from '../utiles/block-css';
-import { waitForFontsToLoad, waitForRenderComplete } from '../utiles/rendering';
+import { siteSettingsToCss, waitForFontsToLoad, waitForRenderComplete } from '../utiles/rendering';
 
 @Injectable({ providedIn: 'root' })
 export class PagePreviewService {
@@ -436,6 +436,7 @@ export class PagePreviewService {
   private setStyle() {
     if (!this.data) return;
     const { size, orientation } = this.data.config;
+
     this.doc.getElementById('NgxPageBuilderPrint')?.remove();
 
     const style = this.doc.createElement('style');
@@ -446,6 +447,7 @@ export class PagePreviewService {
         size: ${size}  ${orientation?.toLowerCase() ?? 'portrait'};
         orientation: ${orientation ?? 'Portrait'}; 
       }
+      ${siteSettingsToCss(this.data.config)}
     `;
     this.doc.head.appendChild(style);
 

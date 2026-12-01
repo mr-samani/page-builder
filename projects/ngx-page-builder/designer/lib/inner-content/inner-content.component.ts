@@ -16,7 +16,7 @@ import {
   afterNextRender,
 } from '@angular/core';
 import { PageBuilderBaseComponent } from '../page-builder-base-component';
-import { DynamicElementService, LibConsts } from 'ngx-page-builder/core';
+import { DynamicElementService, LibConsts, siteSettingsToCss } from 'ngx-page-builder/core';
 import { createApplication } from '@angular/platform-browser';
 import { BaseContentComponent } from './base-content';
 import { PageBuilderService } from '../../services/page-builder.service';
@@ -327,7 +327,7 @@ export class InnerContentComponent extends PageBuilderBaseComponent implements O
     const iframe = this.iframe()?.nativeElement;
     if (!iframe) return;
     const doc = iframe.contentDocument!;
-    const s = `${this.siteSettingsToCss()}
+    const s = `${siteSettingsToCss(this.pb.pageInfo.config)}
     ngx-page-builder-context{
       display: block;
     }
@@ -367,37 +367,6 @@ export class InnerContentComponent extends PageBuilderBaseComponent implements O
     if (doc) this.injector.get(DynamicElementService).unregisterDocument(doc);
     this.iframeApp?.destroy();
     this.unregisterShortcuts();
-  }
-
-  siteSettingsToCss(): string {
-    const s = this.pb.pageInfo.config;
-
-    // html همان viewport ی iframe است و اسکرول روی آن انجام می‌شود (مثل صفحه‌ی واقعی).
-    // scrollbar بومی عمداً مخفی است: وجودش عرض layout را از عرض breakpoint کم می‌کرد؛ جایش scrollbar بیرونی می‌آید.
-    // body یک بلاک معمولی است (مثل خروجی نهایی)؛ فقط ناحیه‌ی drop حداقل یک صفحه ارتفاع دارد (base-content.scss).
-    return `html {
-      height: 100%;
-      overflow-y: auto;
-      scrollbar-width: none;
-      overscroll-behavior: contain;
-    }
-    html::-webkit-scrollbar { display: none; }
-    body {
-      --pb-font-family: ${s.fontFamily};
-      --pb-base-font-size: ${s.baseFontSize ?? '16px'};
-      --pb-color-text: ${s.color ?? 'inherit'};
-      --pb-color-background: ${s.backgroundColor ?? 'inherit'};
-      color-scheme: ${s.colorScheme};
-      direction: ${s.direction};
-      font-family: var(--pb-font-family);
-      font-size: var(--pb-base-font-size);
-      color: var(--pb-color-text, inherit);
-      background: var(--pb-color-background, transparent);
-
-      margin: 0;
-      padding: 0;
-      min-height: 100%;
-    }`;
   }
 
   //---------------------------------- scrollbar بیرونی ----------------------------------
