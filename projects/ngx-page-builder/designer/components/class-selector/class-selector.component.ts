@@ -11,8 +11,7 @@ import {
 import { FormsModule } from '@angular/forms';
 import { NgxIconComponent } from 'ngx-page-builder/icons';
 import { PageBuilderService } from '../../services/page-builder.service';
-import { PageItem, isBlockClass } from 'ngx-page-builder/core';
-import { ClassManagerService } from '../../services/class-manager.service';
+import { PageItem, isBlockClass, ClassManagerService } from 'ngx-page-builder/core';
 import { Notify } from 'ngx-kit/notify';
 
 interface IClassList {

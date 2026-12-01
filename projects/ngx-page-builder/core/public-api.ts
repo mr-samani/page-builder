@@ -33,6 +33,7 @@ export * from './models/CMSPage';
 export * from './services/dynamic-data.service';
 export * from './services/preview.service';
 export * from './services/dynamic-element.service';
+export * from './services/class-manager.service';
 
 // Utils
 export * from './utiles/animation-keyframes';

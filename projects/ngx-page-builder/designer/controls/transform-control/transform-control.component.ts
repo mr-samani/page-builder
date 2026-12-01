@@ -13,7 +13,6 @@ import {
 } from '@angular/core';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
 import { BaseControl } from '../base-control';
-import { ClassManagerService } from '../../services/class-manager.service';
 import { CssUnitFieldComponent } from '../css-unit-field/css-unit-field.component';
 import { resolveCssVars } from '../css-unit-field/css-value-utils';
 import { OriginPadComponent, OriginValue } from '../origin-pad/origin-pad.component';
@@ -34,6 +33,7 @@ import {
   TransformKind,
   TransformLayer,
 } from './transform-model';
+import { ClassManagerService } from 'ngx-page-builder/core';
 
 interface AxisConfig {
   axis: Axis;

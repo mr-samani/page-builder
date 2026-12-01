@@ -6,8 +6,14 @@ import { NGX_PAGE_BUILDER_SNIPPET_STORE } from './snippet.token';
 import { ISnippetStore } from './snippet.store';
 import { preparePageItems } from '../../helper/prepare-page-builder-data';
 
-import { IPageItem, ISnippet, PageItem, deepCloneInstance, type ISnippetList } from 'ngx-page-builder/core';
-import { ClassManagerService } from '../class-manager.service';
+import {
+  IPageItem,
+  ISnippet,
+  PageItem,
+  deepCloneInstance,
+  ClassManagerService,
+  type ISnippetList,
+} from 'ngx-page-builder/core';
 
 /** شکل ذخیره‌شده‌ی داخل ISnippet.data */
 interface SnippetPayload {

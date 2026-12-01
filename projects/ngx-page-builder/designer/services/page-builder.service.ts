@@ -15,13 +15,12 @@ import {
   PageItem,
   SourceItem,
   cloneDeep,
-  isBlockClass,
   BlockCss,
   Breakpoint,
   randomStrnig,
+  ClassManagerService,
 } from 'ngx-page-builder/core';
 import { getDefaultBlockClasses, getDefaultBlockDirective } from '../helper/getDefaultBlockDirective';
-import { ClassManagerService } from '../services/class-manager.service';
 import { Notify } from 'ngx-kit/notify';
 import { IDropEvent } from 'ngx-kit/drag-resize';
 

@@ -26,7 +26,7 @@ import {
   IPagebuilderOutput,
   applyBlockStylesToDocument,
 } from 'ngx-page-builder/core';
-import { ClassManagerService } from 'ngx-page-builder/designer/services/class-manager.service';
+import { ClassManagerService } from 'ngx-page-builder/core';
 
 @Component({
   standalone: true,

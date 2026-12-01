@@ -14,7 +14,6 @@ import { FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { Notify } from 'ngx-kit/notify';
 import { IPageBuilderFilePicker } from '../../services/file-picker/IFilePicker';
 import { NGX_PAGE_BUILDER_FILE_PICKER } from '../../services/file-picker/token.filepicker';
-import { ClassManagerService } from '../../services/class-manager.service';
 import { BaseControl } from '../base-control';
 import { CssUnitFieldComponent } from '../css-unit-field/css-unit-field.component';
 import { resolveCssVars } from '../css-unit-field/css-value-utils';
@@ -42,6 +41,7 @@ import {
   withGradientAngle,
   wrapUrl,
 } from './background-model';
+import { ClassManagerService } from 'ngx-page-builder/core';
 
 const SIZE_MODES: SegOption[] = [
   { value: 'auto', label: 'Auto (original size)', text: 'Auto' },

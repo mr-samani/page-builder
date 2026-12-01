@@ -13,7 +13,6 @@ import {
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
 import { FormsModule } from '@angular/forms';
 import { BaseControl } from '../base-control';
-import { ClassManagerService } from '../../services/class-manager.service';
 import { CssUnitFieldComponent } from '../css-unit-field/css-unit-field.component';
 import { resolveCssVars } from '../css-unit-field/css-value-utils';
 import { CssVarPickerComponent } from '../css-var-picker/css-var-picker.component';
@@ -35,6 +34,7 @@ import {
   normalizeWeight,
   physicalAlign,
 } from './typography-model';
+import { ClassManagerService } from 'ngx-page-builder/core';
 
 const CUSTOM = '__custom__';
 const R = (x: number, y: number, w: number, h = 1.6): Rect => ({ x, y, w, h });

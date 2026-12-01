@@ -37,8 +37,8 @@ import {
   CMSPage,
   ICssVariable,
   SourceItem,
+  ClassManagerService,
 } from 'ngx-page-builder/core';
-import { ClassManagerService } from '../services/class-manager.service';
 import { NgxDialogModule, NgxDialogService } from 'ngx-kit/dialog';
 import { Notify } from 'ngx-kit/notify';
 import { NgxDropListGroup, NgxResizable, type IResizableOutput, NgxResizeHandle } from 'ngx-kit/drag-resize';

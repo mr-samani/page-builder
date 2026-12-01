@@ -2,8 +2,14 @@ import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject, OnInit }
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { TabGroupModule } from '../../controls/tab-group/tab-group.module';
 import { CommonModule } from '@angular/common';
-import { cloneDeep, CSS_VARIABLE_REGEX, CssValueTypeList, ICssVariable, LibConsts } from 'ngx-page-builder/core';
-import { ClassManagerService } from '../../services/class-manager.service';
+import {
+  cloneDeep,
+  CSS_VARIABLE_REGEX,
+  CssValueTypeList,
+  ICssVariable,
+  LibConsts,
+  ClassManagerService,
+} from 'ngx-page-builder/core';
 import { NgxInputColor } from 'ngx-kit/color-picker';
 import { NgxIconComponent } from 'ngx-page-builder/icons';
 import { NgxInputGradient } from 'ngx-kit/gradient-picker';

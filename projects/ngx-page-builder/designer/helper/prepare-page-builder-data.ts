@@ -10,8 +10,8 @@ import {
   PageBuilderDto,
   PageItem,
   deepCloneInstance,
+  type ClassManagerService,
 } from 'ngx-page-builder/core';
-import { ClassManagerService } from '../services/class-manager.service';
 
 export function preparePageDataForSave(pb: PageBuilderService): Promise<IPagebuilderOutput> {
   const pageInfo: PageBuilderDto = pb.pageInfo;
