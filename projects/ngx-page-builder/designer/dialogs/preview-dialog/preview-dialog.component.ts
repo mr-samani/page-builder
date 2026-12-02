@@ -79,7 +79,15 @@ export class PreviewDialogComponent implements AfterViewInit, OnDestroy {
     iframeDoc.open();
     writeIframeDocument(
       iframeDoc,
-      '<!DOCTYPE html><html><head><meta charset="utf-8"></head><body><div id="angular-app-root"></div></body></html>',
+      `<!DOCTYPE html>
+      <html>
+        <head>
+          <meta charset="utf-8"/>
+        </head>
+        <body dir="${this.dialogData.data.config.direction}">
+          <div id="angular-app-root"></div>
+        </body>
+      </html>`,
     );
     iframeDoc.close();
 

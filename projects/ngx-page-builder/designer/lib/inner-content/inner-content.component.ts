@@ -28,9 +28,6 @@ import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http'
 const MIN_SCALE = 0.1;
 const THUMB_MIN_HEIGHT = 32;
 
-/** document خالی با doctype؛ بدون این، iframe در quirks-mode باز می‌شود و درصدها/ارتفاع‌ها با خروجی نهایی فرق می‌کنند */
-const IFRAME_HTML = '<!DOCTYPE html><html><head><meta charset="utf-8"></head><body></body></html>';
-
 interface ThumbState {
   show: boolean;
   /** px (واحد بصری، یعنی بعد از scale) */
@@ -248,7 +245,16 @@ export class InnerContentComponent extends PageBuilderBaseComponent implements O
 
     // document را با doctype بازنویسی می‌کنیم تا standards-mode باشد (مثل خروجی نهایی)
     doc.open();
-    writeIframeDocument(doc, IFRAME_HTML);
+    writeIframeDocument(
+      doc,
+      `<!DOCTYPE html>
+      <html>
+        <head>
+          <meta charset="utf-8"/>
+        </head>
+        <body dir="${this.pb.pageInfo.config.direction}"></body>
+      </html>`,
+    );
     doc.close();
 
     const host = doc.createElement('ngx-page-builder-context');
