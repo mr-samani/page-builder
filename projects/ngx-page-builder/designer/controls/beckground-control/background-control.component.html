@@ -1,4 +1,4 @@
-<div class="bg" data-pb-popover-group="bg">
+<div class="bg" data-pb-popover-group="bg" (change)="$event.stopPropagation()">
   <div class="bg-head">
     <span class="bg-title">Background</span>
     @if (hasAny()) {
@@ -35,10 +35,22 @@
   <div class="bg-subhead">
     <span class="bg-title">Images &amp; gradients</span>
     <span class="bg-add">
-      <button #addImg type="button" class="bg-chip" title="Add an image layer" (click)="addImage(addImg)">
+      <button
+        #addImg
+        type="button"
+        class="bg-chip"
+        title="Add an image layer"
+        [disabled]="legacy().unreadable"
+        (click)="addImage(addImg)">
         + Image
       </button>
-      <button #addGrad type="button" class="bg-chip" title="Add a gradient layer" (click)="addGradient(addGrad)">
+      <button
+        #addGrad
+        type="button"
+        class="bg-chip"
+        title="Add a gradient layer"
+        [disabled]="legacy().unreadable"
+        (click)="addGradient(addGrad)">
         + Gradient
       </button>
     </span>

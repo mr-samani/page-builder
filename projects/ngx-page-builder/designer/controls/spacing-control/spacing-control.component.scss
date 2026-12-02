@@ -17,11 +17,15 @@
     filter: brightness(0.1);
   }
 }
-svg#margin {
+svg.sc-box {
   position: absolute;
 }
-svg#padding {
-  position: absolute;
+.spacing-control {
+  touch-action: none;
+  &.is-disabled {
+    opacity: 0.5;
+    pointer-events: none;
+  }
 }
 svg text {
   pointer-events: none;
@@ -124,6 +128,14 @@ svg text {
   i,
   button {
     color: inherit;
+  }
+  select.unit {
+    background: #4d4d4d;
+    border: none;
+    border-radius: 3px;
+    color: inherit;
+    padding: 4px;
+    margin-inline-start: 4px;
   }
   input:not([type='range']) {
     width: 68px;

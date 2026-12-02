@@ -1,60 +1,46 @@
-import { IPosValue } from './IPosValue';
+import { IPosRaw, IPosUnit, IPosValue, SPACING_UNITS, SpacingSide, SpacingUnit } from './IPosValue';
 
 export abstract class SpacingFormatter {
-  private static unit: string = 'px'; // واحد پیش‌فرض
+  /** واحد پیش‌فرض وقتی واحد ضلع داده نشده (واحد هر ضلع جدا و از طریق `units` می‌آید) */
+  private static defaultUnit: SpacingUnit = 'px';
 
-  private static formatValue(value: string | number | 'auto' | undefined | null): string {
-    // مدیریت مقادیر نامعتبر یا undefined
-    if (value === undefined || value === null) {
-      return '0';
-    }
-    if (value === 'auto') {
-      return 'auto';
-    }
-    // اگر عدد باشه، واحد اضافه کن
-    if (typeof value === 'number' || !isNaN(Number(value))) {
-      return `${Number(value)}${this.unit}`;
-    }
-    // اگر رشته شامل واحد باشه (مثل "10rem")، همونو برگردون
-    return String(value);
+  private static formatSide(
+    value: number | 'auto' | undefined | null,
+    unit: SpacingUnit | undefined,
+    raw: string | undefined,
+  ): string {
+    if (raw) return raw; // var() ، calc() ، ... دست‌نخورده
+    if (value === undefined || value === null) return '0';
+    if (value === 'auto') return 'auto';
+    const n = Number(value);
+    if (!Number.isFinite(n)) return '0';
+    // `Number()` مقدار -0 و خطای اعشاری (0.1+0.2) را تمیز می‌کند
+    const clean = Number((Math.round(n * 100) / 100).toFixed(2)) || 0;
+    return `${clean}${unit ?? this.defaultUnit}`;
   }
 
-  static formatSpacingToCSS(spacing: IPosValue): string {
-    // اگر spacing وجود نداشته باشه یا کامل نباشه
-    if (!spacing) {
-      return '0';
-    }
+  static formatSpacingToCSS(spacing: IPosValue, units?: Partial<IPosUnit>, raw?: IPosRaw): string {
+    if (!spacing) return '0';
 
-    const { top, right, bottom, left } = spacing;
+    const f = (side: SpacingSide) => this.formatSide(spacing[side], units?.[side], raw?.[side]);
+    const top = f('top');
+    const right = f('right');
+    const bottom = f('bottom');
+    const left = f('left');
 
-    // تبدیل مقادیر به فرمت معتبر
-    const formattedTop = this.formatValue(top);
-    const formattedRight = this.formatValue(right);
-    const formattedBottom = this.formatValue(bottom);
-    const formattedLeft = this.formatValue(left);
-
-    // بررسی تساوی مقادیر برای shorthand
-    if (formattedTop === formattedRight && formattedRight === formattedBottom && formattedBottom === formattedLeft) {
-      // همه مقادیر برابرن (مثل margin: 10px)
-      return formattedTop;
-    } else if (formattedTop === formattedBottom && formattedRight === formattedLeft) {
-      // دو مقدار (مثل margin: 10px 20px)
-      return `${formattedTop} ${formattedRight}`;
-    } else if (formattedRight === formattedLeft) {
-      // سه مقدار (مثل margin: 10px 20px 30px)
-      return `${formattedTop} ${formattedRight} ${formattedBottom}`;
-    }
-    // چهار مقدار (مثل margin: 10px 20px 30px 40px)
-    return `${formattedTop} ${formattedRight} ${formattedBottom} ${formattedLeft}`;
+    if (top === right && right === bottom && bottom === left) return top; // margin: 10px
+    if (top === bottom && right === left) return `${top} ${right}`; // margin: 10px 20px
+    if (right === left) return `${top} ${right} ${bottom}`; // margin: 10px 20px 30px
+    return `${top} ${right} ${bottom} ${left}`; // margin: 10px 20px 30px 40px
   }
 
-  // امکان تنظیم واحد به‌صورت دینامیک
+  /** @deprecated حالت global است؛ به‌جایش `units` را به formatSpacingToCSS بدهید. فقط واحد پیش‌فرض را عوض می‌کند. */
   static setUnit(newUnit: string): void {
-    if (newUnit && ['px', 'rem', 'em', '%', 'vw', 'vh'].includes(newUnit)) {
-      this.unit = newUnit;
+    if (newUnit && (SPACING_UNITS as readonly string[]).includes(newUnit)) {
+      this.defaultUnit = newUnit as SpacingUnit;
     } else {
       console.warn(`Invalid unit: ${newUnit}. Falling back to 'px'.`);
-      this.unit = 'px';
+      this.defaultUnit = 'px';
     }
   }
 }

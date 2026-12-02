@@ -128,6 +128,9 @@ export class BackgroundControlComponent extends BaseControl {
   /** رنگ استخراج‌شده از shorthand ی `background` قدیمی (تا اولین ویرایشِ لایه‌ها که به longhand منتقل می‌شود) */
   private legacyColor = '';
 
+  /** `var(--x)` را با متغیرهای CSS پروژه resolve می‌کند (برای تشخیص رنگ/تصویر بودن var در shorthand) */
+  private readonly resolver = (css: string): string => resolveCssVars(css, this.cls.cssVariables);
+
   private refreshSnap(): void {
     this.snap.set({
       ...this.style,
@@ -178,12 +181,12 @@ export class BackgroundControlComponent extends BaseControl {
   //==================================================================================
 
   writeValue(style: Partial<CSSStyleDeclaration>): void {
-    this.style = style ?? {};
+    this.style = { ...(style ?? {}) };
     this.pop?.close();
     this.selectedUid.set(null);
     this.notice.set('');
 
-    const st = readBackground(this.style);
+    const st = readBackground(this.style, this.resolver);
     this.layers.set(st.layers);
     this.hadImages = st.layers.length > 0 || (this.style.backgroundImage ?? '').trim().toLowerCase() === 'none';
     this.legacy.set({ has: st.hasShorthand, unreadable: st.unreadable });
@@ -193,8 +196,8 @@ export class BackgroundControlComponent extends BaseControl {
   }
 
   private applyRaw(patch: Record<string, string>): void {
-    const st = this.style as unknown as Record<string, string>;
-    for (const k of Object.keys(patch)) st[k] = patch[k];
+    // کپی می‌گیریم؛ تغییر در جا + ارسال همان reference باعث می‌شد والدِ OnPush/signal تغییر را نبیند
+    this.style = { ...this.style, ...patch } as Partial<CSSStyleDeclaration>;
     this.refreshSnap();
     this.onChange(this.style);
     this.change.emit(this.style);

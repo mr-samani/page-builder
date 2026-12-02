@@ -40,7 +40,26 @@ export const newImageLayer = (image = '') =>
 export const newGradientLayer = (image: string) => createLayer('gradient', image);
 
 const GRADIENT_RE = /^(?:repeating-)?(?:linear|radial|conic)-gradient\(/i;
-export const classifyImage = (image: string): BgKind => (GRADIENT_RE.test(image.trim()) ? 'gradient' : 'image');
+/** تابعی که `var(--x)` را با مقدار واقعی‌اش جایگزین می‌کند (اختیاری؛ از متغیرهای CSS پروژه) */
+export type CssResolver = (css: string) => string;
+
+/** مقدار resolve شده فقط وقتی معتبر است که واقعاً عوض شده و دیگر var() نداشته باشد */
+function resolved(tok: string, resolve?: CssResolver): string {
+  if (!resolve) return '';
+  try {
+    const r = (resolve(tok) ?? '').trim();
+    return r && r !== tok && !/var\(/i.test(r) ? r : '';
+  } catch {
+    return '';
+  }
+}
+
+export const classifyImage = (image: string, resolve?: CssResolver): BgKind => {
+  const t = image.trim();
+  if (GRADIENT_RE.test(t)) return 'gradient';
+  if (/^var\(/i.test(t) && GRADIENT_RE.test(resolved(t, resolve) || varFallback(t))) return 'gradient';
+  return 'image';
+};
 
 const norm = (v: string) => v.trim().toLowerCase().replace(/\s+/g, ' ');
 
@@ -76,9 +95,35 @@ const REPEAT_KW = new Set(['repeat', 'repeat-x', 'repeat-y', 'no-repeat', 'space
 const ATTACH_KW = new Set(['scroll', 'fixed', 'local']);
 const BOX_KW = new Set(['border-box', 'padding-box', 'content-box', 'text']);
 const POS_KW = new Set(['left', 'right', 'top', 'bottom', 'center']);
-const LEN_RE = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:px|%|em|rem|vw|vh|vmin|vmax|ch|ex|cm|mm|in|pt)?$/i;
-const COLOR_FN = /^(?:rgb|rgba|hsl|hsla|hwb|lab|lch|oklab|oklch|color|color-mix)\(/i;
+const LEN_RE = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:px|%|em|rem|vw|vh|vmin|vmax|dvw|dvh|svw|svh|lvw|lvh|ch|ex|lh|rlh|cm|mm|in|pt|pc|q)?$/i;
+const COLOR_FN = /^(?:rgb|rgba|hsl|hsla|hwb|lab|lch|oklab|oklch|color|color-mix|light-dark)\(/i;
 const NAMED_COLOR = /^(?:transparent|currentcolor|[a-z]{3,20})$/i;
+
+const VAR_RE = /^var\(\s*(--[^,)\s]+)\s*(?:,([\s\S]*))?\)$/i;
+
+/** `var(--a, #fff)` → `#fff` ؛ بدون fallback → '' */
+function varFallback(tok: string): string {
+  const m = VAR_RE.exec(tok.trim());
+  return (m?.[2] ?? '').trim();
+}
+
+const IMAGE_NAME_HINT = /(gradient|image|img|photo|picture|pattern|texture|hero|banner)/i;
+
+/**
+ * `var(...)` تنها در shorthand مبهم است: رنگ یا تصویر؟ به این ترتیب تصمیم می‌گیریم:
+ *  1) مقدار واقعی متغیر (از متغیرهای CSS پروژه)  2) fallback ی خودِ var  3) حدس از نام متغیر
+ *  4) پیش‌فرض: رنگ (رایج‌ترین حالت، مثل `background: var(--surface)`)
+ */
+function classifyVar(tok: string, resolve?: CssResolver): 'color' | 'image' {
+  const known = resolved(tok, resolve) || varFallback(tok);
+  if (known) {
+    if (/^var\(/i.test(known)) return classifyVar(known, resolve);
+    if (IMAGE_START.test(known) || /^none$/i.test(known)) return 'image';
+    if (isColorToken(known)) return 'color';
+  }
+  const name = VAR_RE.exec(tok.trim())?.[1] ?? '';
+  return IMAGE_NAME_HINT.test(name) ? 'image' : 'color';
+}
 
 function isColorToken(t: string): boolean {
   if (/^#[0-9a-f]{3,8}$/i.test(t) || COLOR_FN.test(t)) return true;
@@ -95,7 +140,8 @@ function isColorToken(t: string): boolean {
   );
 }
 
-const sizeish = (t: string) => t === 'auto' || t === 'cover' || t === 'contain' || LEN_RE.test(t);
+const sizeish = (t: string) =>
+  t === 'auto' || t === 'cover' || t === 'contain' || LEN_RE.test(t) || /^(?:calc|min|max|clamp|var)\(/i.test(t);
 
 function splitSlashTopLevel(text: string): [string, string | null] {
   let depth = 0;
@@ -119,8 +165,11 @@ function splitSlashTopLevel(text: string): [string, string | null] {
  * `background: ...` را به لایه‌ها + رنگ می‌شکند. هرچه با اطمینان نخوانیم
  * (origin/clip، var() مبهم، ساختار عجیب) → null تا ادیتور چیزی را خراب نکند.
  */
-export function parseBackgroundShorthand(text: string): { layers: BgLayer[]; color: string } | null {
-  const t = (text ?? '').trim();
+export function parseBackgroundShorthand(
+  text: string,
+  resolve?: CssResolver,
+): { layers: BgLayer[]; color: string } | null {
+  const t = (text ?? '').replace(/\s*!important\s*$/i, '').trim();
   if (!t) return { layers: [], color: '' };
   if (/^(inherit|initial|unset|revert)/i.test(t)) return null;
 
@@ -170,7 +219,17 @@ export function parseBackgroundShorthand(text: string): { layers: BgLayer[]; col
         position.push(tok);
         return true;
       }
-      if (/^var\(/i.test(tok)) return false; // مبهم: رنگ یا تصویر؟
+      if (/^var\(/i.test(tok)) {
+        // مبهم: رنگ یا تصویر؟ (قبلاً همیشه «غیرقابل‌خواندن» حساب می‌شد → `var(--surface,#f8fafc)` خطا می‌داد)
+        if (classifyVar(tok, resolve) === 'image') {
+          if (image && image !== 'none') return false;
+          image = tok;
+          return true;
+        }
+        if (layerColor) return false;
+        layerColor = tok;
+        return true;
+      }
       if (isColorToken(tok)) {
         if (layerColor) return false;
         layerColor = tok;
@@ -191,7 +250,7 @@ export function parseBackgroundShorthand(text: string): { layers: BgLayer[]; col
       return null; // فقط repeat/position بدون تصویر → مبهم
     }
     layers.push(
-      createLayer(classifyImage(image), image, {
+      createLayer(classifyImage(image, resolve), image, {
         size: sizeTokens.join(' ').toLowerCase(),
         position: position.join(' ').toLowerCase(),
         repeat: repeat.join(' '),
@@ -202,14 +261,14 @@ export function parseBackgroundShorthand(text: string): { layers: BgLayer[]; col
   return { layers, color };
 }
 
-export function readBackground(s: BgStyleLike): BgState {
+export function readBackground(s: BgStyleLike, resolve?: CssResolver): BgState {
   const shorthandText = (s.background ?? '').trim();
   let baseLayers: BgLayer[] = [];
   let color = '';
   let unreadable = false;
 
   if (shorthandText) {
-    const parsed = parseBackgroundShorthand(shorthandText);
+    const parsed = parseBackgroundShorthand(shorthandText, resolve);
     if (parsed) {
       baseLayers = parsed.layers;
       color = parsed.color;
@@ -225,7 +284,7 @@ export function readBackground(s: BgStyleLike): BgState {
     const imgs = imgText.toLowerCase() === 'none' ? [] : listOf(imgText);
     layers = imgs.map((image, i) => {
       const prev = baseLayers.length ? baseLayers[i % baseLayers.length] : undefined;
-      return createLayer(classifyImage(image), image, {
+      return createLayer(classifyImage(image, resolve), image, {
         size: prev?.size ?? '',
         position: prev?.position ?? '',
         repeat: prev?.repeat ?? '',
