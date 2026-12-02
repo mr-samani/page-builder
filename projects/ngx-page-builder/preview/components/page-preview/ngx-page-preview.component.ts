@@ -1,18 +1,18 @@
 import {
   AfterViewInit,
-  ChangeDetectorRef,
+  ChangeDetectionStrategy,
   Component,
   DOCUMENT,
   ElementRef,
   inject,
   Input,
-  Renderer2,
-  viewChild,
-  ChangeDetectionStrategy,
-  PendingTasks,
   input,
   effect,
-  type OnInit,
+  PendingTasks,
+  Renderer2,
+  viewChild,
+  ViewEncapsulation,
+  ChangeDetectorRef,
 } from '@angular/core';
 import { Notify } from 'ngx-kit/notify';
 
@@ -24,36 +24,43 @@ import {
   DynamicDataService,
   DynamicDataStructure,
   IPagebuilderOutput,
-  applyBlockStylesToDocument,
 } from 'ngx-page-builder/core';
-import { ClassManagerService } from 'ngx-page-builder/core';
 
+/**
+ * پیش‌نمایش صفحه. مستقل از طراح است (بدون ClassManagerService):
+ * استایل‌ها (CSS عمومی، فایل‌های کاربر، استایل بلاک‌ها، متغیرهای سراسری) یک‌بار و ثابت از روی `data`
+ * توسط PagePreviewService → applyPageStylesToDocument روی `doc` نوشته می‌شوند.
+ *
+ * ViewEncapsulation.None: بلاک‌ها را DynamicElementService می‌سازد و attribute ی `_ngcontent` ندارند؛
+ * با encapsulation ی emulated قاعده‌های کاغذ (.page-break ،.paper-inner ،* {box-sizing} ...) به آن‌ها نمی‌رسید.
+ */
 @Component({
   standalone: true,
   selector: 'ngx-page-preview',
   templateUrl: './ngx-page-preview.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  styleUrls: ['./ngx-page-preview.component.scss', '../../../core/styles/paper.scss'],
+  encapsulation: ViewEncapsulation.None,
+  styleUrls: ['./ngx-page-preview.component.scss', '../../../core/styles/page-paper.scss'],
 })
-export class NgxPagePreviewComponent implements AfterViewInit, OnInit {
+export class NgxPagePreviewComponent implements AfterViewInit {
+  /** document ی هدف؛ پیش‌فرض همان DOCUMENT ی Application (داخل iframe ی طراح همان document ی iframe است) */
   @Input() doc = inject(DOCUMENT);
 
   public readonly previewService = inject(PagePreviewService);
   private readonly dynamicDataService = inject(DynamicDataService);
-  private readonly cls = inject(ClassManagerService);
   private readonly pendingTasks = inject(PendingTasks);
+  private readonly renderer = inject(Renderer2);
+  private readonly cdr = inject(ChangeDetectorRef);
+
   isPrintPage = false;
+
   @Input('dynamicData') set setDynamicData(val: DynamicDataStructure[]) {
     this.dynamicDataService.dynamicData = val;
-    console.log('ngxPageBuilderDS', this.dynamicDataService.dynamicData);
   }
 
   readonly data = input.required<IPagebuilderOutput>();
 
-  @Input({
-    alias: 'viewMode',
-    transform: validateViewMode,
-  })
+  @Input({ alias: 'viewMode', transform: validateViewMode })
   set viewMode(val: ViewMode) {
     LibPreviewConsts.viewMode = val;
   }
@@ -61,12 +68,12 @@ export class NgxPagePreviewComponent implements AfterViewInit, OnInit {
     return LibPreviewConsts.viewMode;
   }
 
-  private paper = viewChild.required<ElementRef<HTMLElement>>('paper');
+  private readonly paper = viewChild.required<ElementRef<HTMLElement>>('paper');
 
-  constructor(
-    private renderer: Renderer2,
-    private chdRef: ChangeDetectorRef,
-  ) {
+  /** کلاس‌هایی که از render قبلی روی paper گذاشته‌ایم (تا با عوض شدن data یا viewMode کلاس مانده نماند) */
+  private appliedClasses: string[] = [];
+
+  constructor() {
     effect(() => {
       const d = this.data();
       if (!d || !d.config || !d.data) {
@@ -77,37 +84,10 @@ export class NgxPagePreviewComponent implements AfterViewInit, OnInit {
       this.load(d);
     });
   }
-  ngOnInit(): void {
-    this.cls.initialize(this.paper().nativeElement);
-  }
-  ngAfterViewInit() {
-    if (this.doc) {
-      this.renderer.listen(this.doc, 'beforeprint', this.onBeforePrint.bind(this));
-    }
-    // ۴. اضافه کردن CSS های عمومی (Bootstrap و غیره)
-    // اگر قبلاً در document بود (HTML ی SSR، یا ساخته‌شدن دوباره‌ی کامپوننت) دوباره اضافه نمی‌کنیم
-    for (let css of LibPreviewConsts.publicCss) {
-      const id = 'S_' + (css.split('/').pop()?.split('.').at(0) ?? 'publicCss-' + Math.random() * 10000);
-      if (this.doc.getElementById(id)) continue;
-      const s = this.doc.createElement('link');
-      s.href = css;
-      s.rel = 'stylesheet';
-      s.type = 'text/css';
-      s.id = id;
-      this.doc.head.appendChild(s);
-    }
 
-    // ۵. اضافه کردن JavaScript های عمومی
-    for (let js of LibPreviewConsts.publicJs) {
-      const id = 'j_' + (js.split('/').pop()?.split('.').at(0) ?? 'publicJs-' + Math.random() * 10000);
-      if (this.doc.getElementById(id)) continue;
-      const j = this.doc.createElement('script');
-      j.src = js;
-      j.id = id;
-      this.doc.head.appendChild(j);
-    }
-    // لینک‌های Bootstrap همین‌جا اضافه شدند؛ استایل بلاک‌ها را دوباره به انتهای head می‌بریم تا اولویت را از دست ندهد
-    applyBlockStylesToDocument(this.doc, this.data().data, this.data().cssVariables);
+  ngAfterViewInit() {
+    this.renderer.listen(this.doc, 'beforeprint', this.onBeforePrint.bind(this));
+    this.loadPublicScripts();
   }
 
   /**
@@ -119,28 +99,24 @@ export class NgxPagePreviewComponent implements AfterViewInit, OnInit {
   }
 
   private async render(data: IPagebuilderOutput) {
-    console.time('LoadPreview');
-    // console.log('preview data ', data);
-    if (data.styles && Array.isArray(data.styles)) {
-      for (let f of data.styles) {
-        // getElementById: اسم فایل می‌تواند space یا نقطه داشته باشد و در selector ی `style#name` خطا می‌دهد
-        this.doc.getElementById(f.name)?.remove();
+    const container = this.paper().nativeElement;
+    await this.previewService.initializePreview(container, data);
 
-        const s = this.doc.createElement('style');
-        s.id = f.name;
-        s.innerHTML = f.data;
-        this.doc.head.appendChild(s);
-      }
+    container.classList.remove(...this.appliedClasses);
+    this.appliedClasses = this.previewService.containerClassName.split(' ').filter(Boolean);
+    container.classList.add(...this.appliedClasses);
+  }
+
+  /** JavaScript های عمومی (Bootstrap bundle و ...) — اگر قبلاً در document بود دوباره اضافه نمی‌شود */
+  private loadPublicScripts() {
+    for (const src of LibPreviewConsts.publicJs) {
+      const id = 'j_' + (src.split('/').pop()?.split('.').at(0) ?? src);
+      if (this.doc.getElementById(id)) continue;
+      const script = this.doc.createElement('script');
+      script.src = src;
+      script.id = id;
+      this.doc.head.appendChild(script);
     }
-    // console.log(this.data);
-    //setTimeout(async () => {
-    const pageContainer = this.paper()?.nativeElement;
-    if (pageContainer) {
-      await this.previewService.initializePreview(pageContainer, data);
-      pageContainer.classList.add(...this.previewService.containerClassName.split(' '));
-    }
-    // });
-    console.timeEnd('LoadPreview');
   }
 
   onBeforePrint(event: Event): void {
@@ -148,9 +124,7 @@ export class NgxPagePreviewComponent implements AfterViewInit, OnInit {
     event.preventDefault();
     event.stopPropagation();
     this.isPrintPage = true;
-    this.chdRef.detectChanges();
-    setTimeout(() => {
-      print();
-    });
+    this.cdr.detectChanges();
+    setTimeout(() => (this.doc.defaultView ?? window).print());
   }
 }

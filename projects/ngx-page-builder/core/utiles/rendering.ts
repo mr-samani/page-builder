@@ -4,11 +4,11 @@ import type { PageBuilderConfig } from '../models/PageBuilderDto';
  * ✅ منتظر می‌مونه تا همه فونت‌ها (حتی فونت‌های custom webfont) در صفحه لود بشن.
  * در مرورگرهایی که document.fonts پشتیبانی نمی‌شه، فوراً resolve می‌کنه.
  */
-export function waitForFontsToLoad(timeout = 5000): Promise<void> {
+export function waitForFontsToLoad(timeout = 5000, doc?: Document): Promise<void> {
   return new Promise((resolve, reject) => {
-    // اگر API پشتیبانی نشه، رد نشو — فقط ادامه بده
+    const targetDoc = doc ?? (typeof document === 'undefined' ? undefined : document);
     // on the server (Angular SSR) there is no global document / fonts API: nothing to wait for
-    if (typeof document === 'undefined' || !('fonts' in document)) {
+    if (!targetDoc || !('fonts' in targetDoc)) {
       resolve();
       return;
     }
@@ -26,13 +26,13 @@ export function waitForFontsToLoad(timeout = 5000): Promise<void> {
 
     try {
       // اگر فونت‌ها از قبل آماده باشن
-      if ((document as any).fonts.status === 'loaded') {
+      if ((targetDoc as any).fonts.status === 'loaded') {
         finish(true);
         return;
       }
 
       // در غیر این صورت منتظر promise رسمی می‌مونیم
-      (document as any).fonts.ready.then(() => finish(true)).catch(() => finish(false));
+      (targetDoc as any).fonts.ready.then(() => finish(true)).catch(() => finish(false));
     } catch (err) {
       console.error('Error while waiting for fonts:', err);
       finish(true); // ادامه بده حتی اگر خطایی باشه
@@ -60,31 +60,38 @@ export function waitForRenderComplete(): Promise<void> {
   });
 }
 
-export function siteSettingsToCss(config: PageBuilderConfig): string {
+export interface SiteSettingsCssOptions {
+  /**
+   * فقط برای canvas ی طراح: html همان viewport ی iframe می‌شود و scrollbar بومی مخفی می‌شود
+   * (چون scrollbar بیرونی جایش را می‌گیرد). در preview / صفحه‌ی نهایی نباید فعال باشد.
+   */
+  canvas?: boolean;
+}
+
+/** فقط declaration هایی که مقدار دارند نوشته می‌شوند؛ تا `font-family: undefined` و مشابه آن پیش نیاید */
+function decl(prop: string, value: string | undefined | null): string {
+  return value ? `${prop}: ${value};\n      ` : '';
+}
+
+export function siteSettingsToCss(config: PageBuilderConfig, options: SiteSettingsCssOptions = {}): string {
   const s = config;
 
-  // html همان viewport ی iframe است و اسکرول روی آن انجام می‌شود (مثل صفحه‌ی واقعی).
-  // scrollbar بومی عمداً مخفی است: وجودش عرض layout را از عرض breakpoint کم می‌کرد؛ جایش scrollbar بیرونی می‌آید.
-  // body یک بلاک معمولی است (مثل خروجی نهایی)؛ فقط ناحیه‌ی drop حداقل یک صفحه ارتفاع دارد (base-content.scss).
-  return `html {
+  const canvasRules = options.canvas
+    ? `html {
       height: 100%;
       overflow-y: auto;
       scrollbar-width: none;
       overscroll-behavior: contain;
     }
     html::-webkit-scrollbar { display: none; }
-    body {
-      --pb-font-family: ${s.fontFamily};
-      --pb-base-font-size: ${s.baseFontSize ?? '16px'};
-      --pb-color-text: ${s.color ?? 'inherit'};
-      --pb-color-background: ${s.backgroundColor ?? 'inherit'};
-      color-scheme: ${s.colorScheme};
-      direction: ${s.direction};
-      font-family: var(--pb-font-family);
-      font-size: var(--pb-base-font-size);
+    `
+    : '';
+
+  // body یک بلاک معمولی است (مثل خروجی نهایی)؛ فقط ناحیه‌ی drop در طراح حداقل یک صفحه ارتفاع دارد (base-content.scss).
+  return `${canvasRules}body {
+      ${decl('--pb-font-family', s.fontFamily)}${decl('--pb-base-font-size', s.baseFontSize ?? '16px')}${decl('--pb-color-text', s.color)}${decl('--pb-color-background', s.backgroundColor)}${decl('color-scheme', s.colorScheme)}${decl('direction', s.direction)}${s.fontFamily ? 'font-family: var(--pb-font-family);\n      ' : ''}font-size: var(--pb-base-font-size);
       color: var(--pb-color-text, inherit);
       background: var(--pb-color-background, transparent);
-
       margin: 0;
       padding: 0;
       min-height: 100%;

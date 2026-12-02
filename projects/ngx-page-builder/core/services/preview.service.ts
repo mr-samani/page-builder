@@ -7,8 +7,8 @@ import { Page } from '../models/Page';
 import { IPagebuilderOutput } from '../contracts/IPageBuilderOutput';
 import { IPageItem } from '../contracts/IPageItem';
 import { LibPreviewConsts } from '../consts/LibPreviewConsts';
-import { applyBlockStylesToDocument } from '../utiles/block-css';
-import { siteSettingsToCss, waitForFontsToLoad, waitForRenderComplete } from '../utiles/rendering';
+import { applyPageStylesToDocument } from '../utiles/preview-styles';
+import { waitForFontsToLoad, waitForRenderComplete } from '../utiles/rendering';
 
 @Injectable({ providedIn: 'root' })
 export class PagePreviewService {
@@ -208,25 +208,9 @@ export class PagePreviewService {
     `;
     targetDoc.head.appendChild(style);
 
-    // 3. اضافه کردن CSS های عمومی (Bootstrap و غیره)
-    for (let css of LibPreviewConsts.publicCss) {
-      const s = targetDoc.createElement('link');
-      s.href = css;
-      s.rel = 'stylesheet';
-      s.type = 'text/css';
-      s.id = 'S_' + (css.split('/').pop()?.split('.').at(0) ?? 'publicCss-' + Math.random() * 10000);
-      targetDoc.head.appendChild(s);
-    }
-
-    // 4. اضافه کردن استایل‌های کاربر
-    for (let s of this.data.styles) {
-      const style = targetDoc.createElement('style');
-      style.innerHTML = `${s.data}`;
-      style.id = s.name;
-      targetDoc.head.appendChild(style);
-    }
-    // 4.1 استایل بلاک‌ها (base / hover / ... / breakpoint ها) — باید بعد از Bootstrap و استایل‌های کاربر بیاید
-    applyBlockStylesToDocument(targetDoc, this.data.data, this.data.cssVariables);
+    // 3. استایل صفحه: CSS های عمومی (لایه‌ی vendor) + فایل‌های کاربر (لایه‌ی files) + استایل بلاک‌ها
+    //    همان تابعی که preview ی داخل طراح استفاده می‌کند
+    applyPageStylesToDocument(targetDoc, this.data, { publicCss: LibPreviewConsts.publicCss });
 
     // ۵. اضافه کردن JavaScript های عمومی
     for (let js of LibPreviewConsts.publicJs) {
@@ -292,15 +276,15 @@ export class PagePreviewService {
     this.pageContainer = pageContainer;
     await this.cleanCanvas();
     this.data = data;
-    await this.loadPageData();
     this.setStyle();
+    await this.loadPageData();
     if (LibPreviewConsts.viewMode == 'PrintPage') {
       this.containerClassName = `ngx-paper ${this.data.config.size} ${this.data.config.orientation}`;
     } else {
       this.containerClassName = `web-page-view`;
     }
 
-    await waitForFontsToLoad();
+    await waitForFontsToLoad(5000, this.doc).catch(() => undefined);
     await waitForRenderComplete();
     console.timeEnd('✅ Render complete');
   }
@@ -435,33 +419,6 @@ export class PagePreviewService {
 
   private setStyle() {
     if (!this.data) return;
-    const { size, orientation } = this.data.config;
-
-    this.doc.getElementById('NgxPageBuilderPrint')?.remove();
-
-    const style = this.doc.createElement('style');
-    style.id = 'NgxPageBuilderPrint';
-    style.innerHTML = `
-       @page {
-        margin: 0px 0px 20px 0px;
-        size: ${size}  ${orientation?.toLowerCase() ?? 'portrait'};
-        orientation: ${orientation ?? 'Portrait'}; 
-      }
-      ${siteSettingsToCss(this.data.config)}
-    `;
-    this.doc.head.appendChild(style);
-
-    // اضافه کردن styles به صورت تکی
-    for (let s of this.data.styles) {
-      this.doc.getElementById(s.name)?.remove();
-
-      const style = this.doc.createElement('style');
-      style.innerHTML = s.data;
-      style.id = s.name;
-      this.doc.head.appendChild(style);
-    }
-
-    // استایل بلاک‌ها (item.css) — در انتهای head تا بر Bootstrap و فایل‌های کاربر اولویت داشته باشد
-    applyBlockStylesToDocument(this.doc, this.data.data, this.data.cssVariables);
+    applyPageStylesToDocument(this.doc, this.data, { publicCss: LibPreviewConsts.publicCss });
   }
 }

@@ -26,6 +26,7 @@ import { parseCssBlockToRecord } from '../utiles/css-parser';
 import type { PageItem } from '../models/PageItem';
 import { keyframesRuleText, usedAnimationPresets } from '../utiles/animation-keyframes';
 import { LibConsts } from '../consts/LibConsts';
+import { PB_LAYER_ORDER } from '../utiles/preview-styles';
 
 /** تایپ حداقلی برای rule هایی که insertRule/deleteRule/cssRules دارند (CSSMediaRule و CSSLayerBlockRule) — چون lib.dom.ts فعلی TS ممکن است CSSLayerBlockRule را نشناسد */
 interface GroupingRule extends CSSRule {
@@ -168,28 +169,32 @@ export class ClassManagerService {
   //==================================================================================
 
   /**
+   * document ی هدف: اگر خودِ <iframe> داده شود contentDocument ی آن، وگرنه document ی صاحب المان.
+   * (ownerDocument ی یک <iframe> همان document ی بیرونی است، نه محتوای iframe)
+   */
+  private resolveDocument(el?: HTMLElement | null): Document | null {
+    if (!el) return null;
+    if (el instanceof HTMLIFrameElement || el.tagName === 'IFRAME') return (el as HTMLIFrameElement).contentDocument;
+    return el.ownerDocument;
+  }
+
+  /**
    * اتصال سرویس به iframe محتوا.
    * چون iframe ممکنه هنوز لود نشده باشه، منتظر رویداد load می‌مانیم.
    */
   public setFrame(el: HTMLElement): void {
-    const ready = el.ownerDocument && el.ownerDocument.readyState !== 'loading';
-    if (ready) {
+    const doc = this.resolveDocument(el);
+    if (doc && doc.readyState !== 'loading') {
       this.initialize(el);
     } else {
-      el.addEventListener(
-        'load',
-        () => {
-          this.initialize(el);
-        },
-        { once: true },
-      );
+      el.addEventListener('load', () => this.initialize(el), { once: true });
     }
   }
 
   public initialize(el?: HTMLElement): void {
     if (this.isInitialized) return;
 
-    const idoc = el?.ownerDocument;
+    const idoc = this.resolveDocument(el);
     if (!idoc) {
       console.warn('PageBuilder iframe document not ready');
       return;
@@ -201,7 +206,7 @@ export class ClassManagerService {
     if (!this.layerOrderElement) {
       this.layerOrderElement = idoc.createElement('style');
       this.layerOrderElement.id = 'NgxPageBuilderLayerOrder';
-      this.layerOrderElement.textContent = '@layer vendor, files ,defaults, blocks;';
+      this.layerOrderElement.textContent = PB_LAYER_ORDER;
       head.insertBefore(this.layerOrderElement, head.firstChild);
     }
 
@@ -273,8 +278,9 @@ export class ClassManagerService {
   importPublicCss(): void {
     if (!this.isInitialized) return;
     for (const css of LibConsts.publicCss) {
-      if (this.cssFileData.some((f) => f.isImportedPublicCss && f.rawContent !== undefined)) continue;
       const fileName = css.split('/').pop()?.split('.')?.[0] ?? 'default';
+      // هر فایل عمومی فقط یک‌بار (قبلاً با اولین فایل لودشده همه‌ی بقیه هم رد می‌شدند)
+      if (this.cssFileData.some((f) => f.isImportedPublicCss && f.name.startsWith(fileName))) continue;
       this.http.get(css, { responseType: 'text', headers: { accept: 'text/plain' } }).subscribe({
         next: (content) => {
           if (content && typeof content === 'string') {

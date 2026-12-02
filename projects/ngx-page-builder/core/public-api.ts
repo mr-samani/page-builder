@@ -51,6 +51,7 @@ export * from './utiles/merge-css-styles';
 export * from './utiles/parseBackground';
 export * from './utiles/randomNumber';
 export * from './utiles/rendering';
+export * from './utiles/preview-styles';
 export * from './utiles/sequentialGUID';
 export * from './utiles/filter-model';
 export * from './utiles/filter-tree';

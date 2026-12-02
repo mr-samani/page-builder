@@ -327,7 +327,7 @@ export class InnerContentComponent extends PageBuilderBaseComponent implements O
     const iframe = this.iframe()?.nativeElement;
     if (!iframe) return;
     const doc = iframe.contentDocument!;
-    const s = `${siteSettingsToCss(this.pb.pageInfo.config)}
+    const s = `${siteSettingsToCss(this.pb.pageInfo.config, { canvas: true })}
     ngx-page-builder-context{
       display: block;
     }
@@ -351,7 +351,7 @@ export class InnerContentComponent extends PageBuilderBaseComponent implements O
     const doc = iframe.contentDocument!;
 
     for (let js of LibConsts.publicJs) {
-      const j = this.doc.createElement('script');
+      const j = doc.createElement('script');
       j.src = js;
       j.id = js.split('/').pop()?.split('.').at(0) ?? 'publicJs-' + Math.random() * 10000;
       doc.head.appendChild(j);

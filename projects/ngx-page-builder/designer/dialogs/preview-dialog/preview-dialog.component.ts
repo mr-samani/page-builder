@@ -1,48 +1,53 @@
 import {
   AfterViewInit,
   ApplicationRef,
-  Component,
-  createComponent,
-  ElementRef,
-  importProvidersFrom,
-  inject,
-  DOCUMENT,
-  OnDestroy,
-  OnInit,
-  ViewChild,
   ChangeDetectionStrategy,
+  Component,
+  ComponentRef,
+  createComponent,
+  DOCUMENT,
+  ElementRef,
+  inject,
+  OnDestroy,
+  viewChild,
 } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import {
-  DynamicDataStructure,
-  IPagebuilderOutput,
-  LibConsts,
-  ViewMode,
-  writeIframeDocument,
-} from 'ngx-page-builder/core';
 import { createApplication } from '@angular/platform-browser';
-import { CommonModule } from '@angular/common';
+import { DIALOG_DATA, NgxDialogModule } from 'ngx-kit/dialog';
+import { DynamicDataStructure, IPagebuilderOutput, LibConsts, ViewMode, writeIframeDocument } from 'ngx-page-builder/core';
 import { NgxPagePreviewComponent, providePagePreview } from 'ngx-page-builder/preview';
-import { NgxDialogModule, DIALOG_DATA } from 'ngx-kit/dialog';
 
+/**
+ * دیالوگ پیش‌نمایش: فقط یک میزبان برای همان کامپوننت preview ی مستقل (`NgxPagePreviewComponent`) است.
+ *
+ * یک iframe با Application ی جداگانه می‌سازیم تا:
+ *  - استایل‌های برنامه‌ی طراح (تم، Material، reset ها) به پیش‌نمایش نشت نکنند و فرم‌ها/المان‌ها همان‌طور که در خروجی نهایی
+ *    هستند رندر شوند،
+ *  - DOCUMENT ی همان Application برابر document ی iframe باشد؛ در نتیجه استایل کامپوننت‌های بلاک (حتی lazy ها)
+ *    مستقیم داخل <head> ی iframe نوشته می‌شود و نیازی به کپی استایل از document اصلی نیست.
+ * هیچ منطق استایل/رندر جداگانه‌ای اینجا نیست؛ همه‌ی آن در PagePreviewService است.
+ */
 @Component({
   templateUrl: './preview-dialog.component.html',
   styleUrls: ['./preview-dialog.component.scss'],
-  imports: [FormsModule, NgxDialogModule],
+  imports: [NgxDialogModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [],
 })
 export class PreviewDialogComponent implements AfterViewInit, OnDestroy {
-  @ViewChild('previewIframe') iframe!: ElementRef<HTMLIFrameElement>;
+  private readonly iframe = viewChild.required<ElementRef<HTMLIFrameElement>>('previewIframe');
+  private readonly hostDoc = inject(DOCUMENT);
 
   private iframeApp?: ApplicationRef;
+  private previewRef?: ComponentRef<NgxPagePreviewComponent>;
+  private destroyed = false;
 
-  daialogData = inject<{
+  readonly dialogData = inject<{
     data: IPagebuilderOutput;
     dynamicData: DynamicDataStructure[];
     viewMode: ViewMode;
   }>(DIALOG_DATA);
+
   constructor() {
+    // بلاک‌های سفارشی و CSS/JS عمومی همان‌هایی‌اند که در طراح تنظیم شده‌اند
     providePagePreview({
       customSources: LibConsts.SourceItemList.filter((x) => x.isUserDefined),
       publicCss: LibConsts.publicCss,
@@ -51,94 +56,53 @@ export class PreviewDialogComponent implements AfterViewInit, OnDestroy {
   }
 
   ngAfterViewInit() {
-    this.loadComponentInIframe();
-  }
-  ngOnDestroy(): void {
-    // پاکسازی Angular app داخل iframe
-    if (this.iframeApp) {
-      this.iframeApp.destroy();
-    }
+    void this.loadPreview();
   }
 
-  async loadComponentInIframe(): Promise<void> {
-    const iframeDoc = this.iframe.nativeElement.contentDocument;
-    const iframeWindow = this.iframe.nativeElement.contentWindow;
+  ngOnDestroy() {
+    this.destroyed = true;
+    this.previewRef?.destroy();
+    this.iframeApp?.destroy();
+  }
 
-    if (!iframeDoc || !iframeWindow) return;
+  private async loadPreview(): Promise<void> {
+    const iframeDoc = this.iframe().nativeElement.contentDocument;
+    if (!iframeDoc) return;
 
-    // ۱. ساخت ساختار HTML برای iframe
+    // document ی خالی با doctype (standards-mode، مثل خروجی نهایی)
     iframeDoc.open();
     writeIframeDocument(
       iframeDoc,
-      `
-      <!DOCTYPE html>
-      <html>
-        <head>
-          <meta charset="utf-8">
-          <base href="/"> 
-        </head>
-        <body>
-          <div id="angular-app-root"></div>
-        </body>
-      </html>
-    `,
+      '<!DOCTYPE html><html><head><meta charset="utf-8"></head><body><div id="angular-app-root"></div></body></html>',
     );
     iframeDoc.close();
 
-    // ۲. صبر برای load شدن
-    await new Promise((resolve) => setTimeout(resolve, 100));
+    // مسیرهای نسبی (CSS عمومی، فونت، تصویر) باید مثل خودِ برنامه resolve شوند، نه نسبت به "/"
+    const base = iframeDoc.createElement('base');
+    base.href = this.hostDoc.baseURI;
+    iframeDoc.head.prepend(base);
 
-    // ۳. ساخت یک Angular Application جدید داخل iframe
-    this.iframeApp = await createApplication({
-      providers: [
-        // DOCUMENT را document ی iframe قرار می‌دهیم تا Angular استایل کامپوننت‌ها
-        // (از جمله بلاک‌های سفارشی که lazy لود می‌شوند) را مستقیم داخل <head> ی iframe بنویسد.
-        // بدون این، همه‌ی استایل‌ها در document اصلی می‌ماندند و فقط یک‌بار (copyDynamicStyles) کپی می‌شدند.
-        { provide: DOCUMENT, useValue: iframeDoc },
-        // اینجا provider های مورد نیازت رو اضافه کن
-        importProvidersFrom(CommonModule),
-        // اگه service های خاصی نیاز داری:
-        // { provide: MyService, useValue: myServiceInstance }
-      ],
+    const app = await createApplication({
+      providers: [{ provide: DOCUMENT, useValue: iframeDoc }],
     });
+    if (this.destroyed) {
+      app.destroy();
+      return;
+    }
+    this.iframeApp = app;
 
-    // ۴. ساخت component داخل این application
-    const appRoot = iframeDoc.getElementById('angular-app-root')!;
-
-    const componentRef = createComponent(NgxPagePreviewComponent, {
-      environmentInjector: this.iframeApp.injector,
-      hostElement: appRoot,
+    const ref = createComponent(NgxPagePreviewComponent, {
+      environmentInjector: app.injector,
+      hostElement: iframeDoc.getElementById('angular-app-root')!,
     });
+    this.previewRef = ref;
 
-    // ۵. تنظیم Input ها
-    componentRef.setInput('data', this.daialogData.data);
-    componentRef.setInput('dynamicData', this.daialogData.dynamicData);
-    componentRef.setInput('viewMode', this.daialogData.viewMode);
-    componentRef.setInput('doc', iframeDoc);
+    // viewMode قبل از data: رندر به آن وابسته است
+    ref.setInput('viewMode', this.dialogData.viewMode);
+    ref.setInput('dynamicData', this.dialogData.dynamicData);
+    ref.setInput('data', this.dialogData.data);
 
-    // ۶. اتصال به Angular
-    this.iframeApp.attachView(componentRef.hostView);
-
-    // ۷. اجرای change detection
-    componentRef.changeDetectorRef.detectChanges();
-
-    this.copyDynamicStyles(iframeDoc);
-  }
-
-  /**
-   * کپی کردن استایل‌هایی که بعد از render اضافه شدند
-   * TODO: همه استایل های پروژه نباید انتقال پیدا کند فقط استایل ها استفاده شده در صفحه ساز
-   */
-  private copyDynamicStyles(iframeDoc: Document): void {
-    const mainDocStyles = document.head.querySelectorAll('style');
-    const iframeStyles = new Set(Array.from(iframeDoc.head.querySelectorAll('style')).map((s) => s.textContent));
-
-    mainDocStyles.forEach((styleEl) => {
-      // اگه این style قبلاً کپی نشده، کپی کن
-      if (!iframeStyles.has(styleEl.textContent)) {
-        const clonedStyle = styleEl.cloneNode(true) as HTMLStyleElement;
-        iframeDoc.head.appendChild(clonedStyle);
-      }
-    });
+    app.attachView(ref.hostView);
+    ref.changeDetectorRef.detectChanges();
   }
 }
