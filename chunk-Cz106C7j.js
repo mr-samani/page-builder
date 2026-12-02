@@ -1,0 +1,1 @@
+var r=class{maxFeatureShow=6;buyLink=`/register`};export{r as t};
