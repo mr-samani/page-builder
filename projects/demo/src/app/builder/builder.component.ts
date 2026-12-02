@@ -20,7 +20,7 @@ import {
 import { FilePickerService } from './file-picker.service';
 import { InitializeDynamicData } from '../dynamic-data/dynamic-data';
 import { HtmlEditorService } from './html-editor.service';
-import { Router } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 import { SnippetService } from './snippet.service';
 import { ICssVariable } from 'ngx-page-builder/core';
 import { CustomSourcesDesigner } from '../custom-source/custom-sources';
@@ -49,10 +49,10 @@ import { CustomSourcesDesigner } from '../custom-source/custom-sources';
       },
       publicCss: ['/bootstrap.min.css'],
       publicJs: ['/bootstrap.min.js'],
+      providers: [provideRouter([])],
     }),
     { provide: NGX_PAGE_BUILDER_FILE_PICKER, useClass: FilePickerService },
     { provide: NGX_PAGE_BUILDER_HTML_EDITOR, useClass: HtmlEditorService },
-
     {
       provide: NGX_PAGE_BUILDER_SNIPPET_STORE,
       useExisting: SnippetService,

@@ -5,6 +5,7 @@ import { COMPONENT_DATA, ComponentDataContext, PageItem } from 'ngx-page-builder
 import { PageBuilderService } from 'ngx-page-builder/designer';
 import { PLAN_DEFAULT_LAYOUT } from '../default-layout';
 import { PlanBaseComponent } from '../plan-base';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'blc-plan',
@@ -16,6 +17,8 @@ import { PlanBaseComponent } from '../plan-base';
 export class PlanDesignerComponent extends PlanBaseComponent implements OnDestroy, OnInit {
   private readonly pb = inject(PageBuilderService);
   private context = inject<ComponentDataContext<PlanSetting>>(COMPONENT_DATA);
+  protected readonly route = inject(ActivatedRoute);
+  id = this.route.snapshot.params['id'];
 
   constructor(private chdr: ChangeDetectorRef) {
     super();

@@ -258,9 +258,6 @@ export class InnerContentComponent extends PageBuilderBaseComponent implements O
     // create new Angular Application Instance
     const app = await createApplication({
       providers: [
-        // مهم: فعال‌سازی HttpClient در Application مستقل
-        provideHttpClient(withInterceptorsFromDi()),
-
         provideIcons(ALL_ICONS),
         // خیلی مهم:
         // Angular را مجبور می‌کنیم DOCUMENT را
@@ -327,7 +324,7 @@ export class InnerContentComponent extends PageBuilderBaseComponent implements O
     const iframe = this.iframe()?.nativeElement;
     if (!iframe) return;
     const doc = iframe.contentDocument!;
-    const s = `${siteSettingsToCss(this.pb.pageInfo.config, { canvas: true })}
+    const s = `${siteSettingsToCss(this.pb.pageInfo.config)}
     ngx-page-builder-context{
       display: block;
     }
@@ -351,7 +348,7 @@ export class InnerContentComponent extends PageBuilderBaseComponent implements O
     const doc = iframe.contentDocument!;
 
     for (let js of LibConsts.publicJs) {
-      const j = doc.createElement('script');
+      const j = this.doc.createElement('script');
       j.src = js;
       j.id = js.split('/').pop()?.split('.').at(0) ?? 'publicJs-' + Math.random() * 10000;
       doc.head.appendChild(j);

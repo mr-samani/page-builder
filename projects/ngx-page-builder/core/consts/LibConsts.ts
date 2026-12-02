@@ -2,7 +2,7 @@ import { ViewMode } from './ViewMode';
 import { PageBuilderToolbarConfig } from '../models/PageBuilderConfiguration';
 import { SourceItem } from '../models/SourceItem';
 import { CMSPage } from '../models/CMSPage';
-import type { Provider } from '@angular/core';
+import type { EnvironmentProviders, Provider } from '@angular/core';
 
 /** loaded from initial provider
  *
@@ -47,7 +47,7 @@ export const LibConsts: {
    * Providers for CANVAS
    * - set providers on create iframe application
    */
-  providers: Provider[];
+  providers: (Provider | EnvironmentProviders)[];
 } = {
   SourceItemList: [],
   backendProxyImportUrl: 'http://localhost:3000/api/render',
