@@ -13,7 +13,13 @@ import {
 } from '@angular/core';
 import { createApplication } from '@angular/platform-browser';
 import { DIALOG_DATA, NgxDialogModule } from 'ngx-kit/dialog';
-import { DynamicDataStructure, IPagebuilderOutput, LibConsts, ViewMode, writeIframeDocument } from 'ngx-page-builder/core';
+import {
+  DynamicDataStructure,
+  IPagebuilderOutput,
+  LibConsts,
+  ViewMode,
+  writeIframeDocument,
+} from 'ngx-page-builder/core';
 import { NgxPagePreviewComponent, providePagePreview } from 'ngx-page-builder/preview';
 
 /**
@@ -83,7 +89,7 @@ export class PreviewDialogComponent implements AfterViewInit, OnDestroy {
     iframeDoc.head.prepend(base);
 
     const app = await createApplication({
-      providers: [{ provide: DOCUMENT, useValue: iframeDoc }],
+      providers: [{ provide: DOCUMENT, useValue: iframeDoc }, ...LibConsts.providers],
     });
     if (this.destroyed) {
       app.destroy();
