@@ -1,5 +1,4 @@
 import type { EnvironmentProviders, Provider } from '@angular/core';
-import { CMSPage } from './CMSPage';
 import { SourceItem } from './SourceItem';
 import { StorageType } from './storage-type';
 export class PageBuilderConfiguration {
@@ -45,7 +44,7 @@ export class PageBuilderConfiguration {
    * host application and prevents accidental coupling between the Designer
    * and the rendered custom blocks.
    */
-  providers: (Provider | EnvironmentProviders)[] = [];
+  providers?: (Provider | EnvironmentProviders)[];
 }
 
 export class PageBuilderToolbarConfig {

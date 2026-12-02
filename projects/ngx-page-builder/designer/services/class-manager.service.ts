@@ -1,8 +1,11 @@
 import { DOCUMENT, inject, Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
-import type { BlockCss, BreakPointKey, IStyleSheetFile, PseudoState } from '../../core/contracts/IStyleSheetFile';
 import {
+  BlockCss,
+  BreakPointKey,
+  IStyleSheetFile,
+  PseudoState,
   compileBlocksCss,
   DEFAULT_BREAKPOINT_SETUP,
   getChunkText,
@@ -20,14 +23,14 @@ import {
   stringifyDecls,
   type BlockCssContext,
   type BreakpointSetup,
-} from '../../core/utiles/block-css';
-import type { ICssVariable } from '../../core/contracts/ICssVariable';
-import { parseCssBlockToRecord } from '../../core/utiles/css-parser';
-import type { PageItem } from '../../core/models/PageItem';
-import { keyframesRuleText, usedAnimationPresets } from '../../core/utiles/animation-keyframes';
-import { LibConsts } from '../../core/consts/LibConsts';
-import { PB_LAYER_ORDER } from '../../core/utiles/preview-styles';
-
+  ICssVariable,
+  parseCssBlockToRecord,
+  PageItem,
+  keyframesRuleText,
+  usedAnimationPresets,
+  LibConsts,
+  PB_LAYER_ORDER,
+} from 'ngx-page-builder/core';
 /** تایپ حداقلی برای rule هایی که insertRule/deleteRule/cssRules دارند (CSSMediaRule و CSSLayerBlockRule) — چون lib.dom.ts فعلی TS ممکن است CSSLayerBlockRule را نشناسد */
 interface GroupingRule extends CSSRule {
   cssRules: CSSRuleList;
