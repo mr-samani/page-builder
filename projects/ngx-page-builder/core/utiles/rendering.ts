@@ -90,3 +90,63 @@ export function siteSettingsToCss(config: PageBuilderConfig): string {
       min-height: 100%;
     }`;
 }
+
+export function writeIframeDocument(iframeDoc: Document, htmlString: string): void {
+  const parsedDoc = new DOMParser().parseFromString(htmlString, 'text/html');
+
+  // ساخت doctype
+  if (parsedDoc.doctype) {
+    const doctype = iframeDoc.implementation.createDocumentType(
+      parsedDoc.doctype.name,
+      parsedDoc.doctype.publicId,
+      parsedDoc.doctype.systemId,
+    );
+
+    if (iframeDoc.doctype) {
+      iframeDoc.removeChild(iframeDoc.doctype);
+    }
+
+    iframeDoc.insertBefore(doctype, iframeDoc.firstChild);
+  }
+
+  // اطمینان از وجود HTML element
+  let html = iframeDoc.documentElement;
+
+  if (!html) {
+    html = iframeDoc.createElement('html');
+    iframeDoc.appendChild(html);
+  }
+
+  // انتقال ویژگی‌های html
+  for (const attr of Array.from(parsedDoc.documentElement.attributes)) {
+    html.setAttribute(attr.name, attr.value);
+  }
+
+  // انتقال head
+  let head = iframeDoc.head;
+
+  if (!head) {
+    head = iframeDoc.createElement('head');
+    html.appendChild(head);
+  }
+
+  head.replaceChildren(...Array.from(parsedDoc.head.childNodes).map((node) => iframeDoc.importNode(node, true)));
+
+  // انتقال body
+  let body = iframeDoc.body;
+
+  if (!body) {
+    body = iframeDoc.createElement('body');
+    html.appendChild(body);
+  }
+
+  for (const attr of Array.from(body.attributes)) {
+    body.removeAttribute(attr.name);
+  }
+
+  for (const attr of Array.from(parsedDoc.body.attributes)) {
+    body.setAttribute(attr.name, attr.value);
+  }
+
+  body.replaceChildren(...Array.from(parsedDoc.body.childNodes).map((node) => iframeDoc.importNode(node, true)));
+}

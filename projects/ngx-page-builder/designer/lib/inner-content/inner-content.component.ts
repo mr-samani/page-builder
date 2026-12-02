@@ -16,7 +16,7 @@ import {
   afterNextRender,
 } from '@angular/core';
 import { PageBuilderBaseComponent } from '../page-builder-base-component';
-import { DynamicElementService, LibConsts, siteSettingsToCss } from 'ngx-page-builder/core';
+import { DynamicElementService, LibConsts, siteSettingsToCss, writeIframeDocument } from 'ngx-page-builder/core';
 import { createApplication } from '@angular/platform-browser';
 import { BaseContentComponent } from './base-content';
 import { PageBuilderService } from '../../services/page-builder.service';
@@ -248,7 +248,7 @@ export class InnerContentComponent extends PageBuilderBaseComponent implements O
 
     // document را با doctype بازنویسی می‌کنیم تا standards-mode باشد (مثل خروجی نهایی)
     doc.open();
-    doc.write(IFRAME_HTML);
+    writeIframeDocument(doc, IFRAME_HTML);
     doc.close();
 
     const host = doc.createElement('ngx-page-builder-context');

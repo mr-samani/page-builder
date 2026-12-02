@@ -13,7 +13,13 @@ import {
   ChangeDetectionStrategy,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { DynamicDataStructure, IPagebuilderOutput, LibConsts, ViewMode } from 'ngx-page-builder/core';
+import {
+  DynamicDataStructure,
+  IPagebuilderOutput,
+  LibConsts,
+  ViewMode,
+  writeIframeDocument,
+} from 'ngx-page-builder/core';
 import { createApplication } from '@angular/platform-browser';
 import { CommonModule } from '@angular/common';
 import { NgxPagePreviewComponent, providePagePreview } from 'ngx-page-builder/preview';
@@ -62,19 +68,21 @@ export class PreviewDialogComponent implements AfterViewInit, OnDestroy {
 
     // ۱. ساخت ساختار HTML برای iframe
     iframeDoc.open();
-    iframeDoc.write(`
+    writeIframeDocument(
+      iframeDoc,
+      `
       <!DOCTYPE html>
       <html>
         <head>
           <meta charset="utf-8">
-          <base href="/">
-          ${this.copyAllStyles()} 
+          <base href="/"> 
         </head>
         <body>
           <div id="angular-app-root"></div>
         </body>
       </html>
-    `);
+    `,
+    );
     iframeDoc.close();
 
     // ۲. صبر برای load شدن
@@ -115,19 +123,6 @@ export class PreviewDialogComponent implements AfterViewInit, OnDestroy {
     componentRef.changeDetectorRef.detectChanges();
 
     this.copyDynamicStyles(iframeDoc);
-  }
-
-  /**
-   * کپی کردن همه استایل‌ها از document اصلی
-   *
-   * TODO: همه استایل های پروژه نباید انتقال پیدا کند فقط استایل ها استفاده شده در صفحه ساز
-   */
-  private copyAllStyles(): string {
-    const styles = Array.from(document.head.querySelectorAll('style, link[rel="stylesheet"]'))
-      .map((el) => el.outerHTML)
-      .join('\n');
-
-    return styles;
   }
 
   /**

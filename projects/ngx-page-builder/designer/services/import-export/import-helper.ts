@@ -1,4 +1,4 @@
-import { ISourceOptions, PageItem } from 'ngx-page-builder/core';
+import { ISourceOptions, PageItem, writeIframeDocument } from 'ngx-page-builder/core';
 import { CONVERT_TAGS, DEFAULT_ALLOWED_ATTRIBUTES, NOT_ALLOWED_TAGS, USEFUL_STYLES } from './allowed-consts';
 import { ImportOptions } from './ImportOptions';
 import { StyleHelper } from './style-helper';
@@ -127,7 +127,7 @@ export abstract class HtmlImporter {
 
         // نوشتن HTML در iframe
         iframeDoc.open();
-        iframeDoc.write(htmlString);
+        writeIframeDocument(iframeDoc, htmlString);
         iframeDoc.close();
 
         // منتظر load شدن
