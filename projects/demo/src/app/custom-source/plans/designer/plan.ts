@@ -4,19 +4,14 @@ import { PlanSetting } from '../PlanSetting';
 import { COMPONENT_DATA, ComponentDataContext, PageItem } from 'ngx-page-builder/core';
 import { PageBuilderService } from 'ngx-page-builder/designer';
 import { PLAN_DEFAULT_LAYOUT } from '../default-layout';
-import { TR } from 'ngx-kit/lazy-i18n';
 import { PlanBaseComponent } from '../plan-base';
 
 @Component({
   selector: 'blc-plan',
-  templateUrl: './plan.component.html',
-  imports: [CommonModule, TR],
+  templateUrl: './plan.html',
+  imports: [CommonModule],
   providers: [],
-  styles: `
-    :host: {
-      display: block;
-    }
-  `,
+  styleUrl: './plan.scss',
 })
 export class PlanDesignerComponent extends PlanBaseComponent implements OnDestroy, OnInit {
   private readonly pb = inject(PageBuilderService);

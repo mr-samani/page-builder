@@ -7,7 +7,7 @@ export const PLANS_SOURCE: SourceItem = {
   options: {},
   customComponent: {
     componentKey: 'plan',
-    component: () => import('./designer/plan.component').then((c) => c.PlanDesignerComponent),
+    component: () => import('./designer/plan').then((c) => c.PlanDesignerComponent),
     previewComponent: () => import('./preview/plan-preview').then((c) => c.PlanPreviewComponent),
     componentSettings: () => import('./plan-setting/plan-setting.component').then((s) => s.PlanSettingComponent),
   },
