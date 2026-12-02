@@ -26,14 +26,6 @@ import {
   IPagebuilderOutput,
 } from 'ngx-page-builder/core';
 
-/**
- * پیش‌نمایش صفحه. مستقل از طراح است (بدون ClassManagerService):
- * استایل‌ها (CSS عمومی، فایل‌های کاربر، استایل بلاک‌ها، متغیرهای سراسری) یک‌بار و ثابت از روی `data`
- * توسط PagePreviewService → applyPageStylesToDocument روی `doc` نوشته می‌شوند.
- *
- * ViewEncapsulation.None: بلاک‌ها را DynamicElementService می‌سازد و attribute ی `_ngcontent` ندارند؛
- * با encapsulation ی emulated قاعده‌های کاغذ (.page-break ،.paper-inner ،* {box-sizing} ...) به آن‌ها نمی‌رسید.
- */
 @Component({
   standalone: true,
   selector: 'ngx-page-preview',

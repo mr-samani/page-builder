@@ -34,7 +34,7 @@ import {
   normalizeWeight,
   physicalAlign,
 } from './typography-model';
-import { ClassManagerService } from 'ngx-page-builder/core';
+import { ClassManagerService } from '../../services/class-manager.service';
 
 const CUSTOM = '__custom__';
 const R = (x: number, y: number, w: number, h = 1.6): Rect => ({ x, y, w, h });

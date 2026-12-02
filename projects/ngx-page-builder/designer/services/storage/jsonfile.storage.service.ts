@@ -3,7 +3,8 @@ import { IStorageService } from './IStorageService';
 import { PageBuilderService } from '../page-builder.service';
 import { preparePageDataForSave } from '../../helper/prepare-page-builder-data';
 import { FileSelectionError, FileSelectionException, FileSelector } from '../../helper/FileSelector';
-import { IPagebuilderOutput, downloadFile, ClassManagerService } from 'ngx-page-builder/core';
+import { IPagebuilderOutput, downloadFile } from 'ngx-page-builder/core';
+import { ClassManagerService } from '../class-manager.service';
 
 @Injectable()
 export class JsonFileStorageService implements IStorageService {

@@ -4,9 +4,10 @@ import { CssClassesEditorComponent } from '../../components/css-classes-editor/c
 import { FileSelector } from '../../helper/FileSelector';
 import { TabGroupModule } from '../../controls/tab-group/tab-group.module';
 import { CommonModule } from '@angular/common';
-import { LibConsts, cloneDeep, ClassManagerService, type ICssFile } from 'ngx-page-builder/core';
+import { LibConsts, cloneDeep } from 'ngx-page-builder/core';
 import { DIALOG_DATA, DIALOG_REF, NgxDialogModule } from 'ngx-kit/dialog';
 import { Notify } from 'ngx-kit/notify';
+import { ClassManagerService, type ICssFile } from '../../services/class-manager.service';
 
 @Component({
   selector: 'app-css-file-dialog',

@@ -3,11 +3,12 @@ import { Component, forwardRef, inject, input, OnInit, output, ChangeDetectionSt
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { NgxInputColor } from 'ngx-kit/color-picker';
 import { NgxInputGradient } from 'ngx-kit/gradient-picker';
-import { ClassManagerService, CssValueType, ICssVariable, LibConsts } from 'ngx-page-builder/core';
+import { CssValueType, ICssVariable, LibConsts } from 'ngx-page-builder/core';
 import { MenuDialog } from '../../extensions/menu-dialog/menu-dialog.component';
 import { NgxIconComponent } from 'ngx-page-builder/icons';
 import { NgxDialogService } from 'ngx-kit/dialog';
 import { CssVariablesDialogComponent } from '../../dialogs/css-variables-dialog/css-variables-dialog.component';
+import { ClassManagerService } from '../../services/class-manager.service';
 
 @Component({
   selector: 'input-css',

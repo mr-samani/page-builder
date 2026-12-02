@@ -37,7 +37,6 @@ import {
   CMSPage,
   ICssVariable,
   SourceItem,
-  ClassManagerService,
 } from 'ngx-page-builder/core';
 import { NgxDialogModule, NgxDialogService } from 'ngx-kit/dialog';
 import { Notify } from 'ngx-kit/notify';
@@ -46,6 +45,7 @@ import { PanelService } from '../panels/panel.service';
 import { NgComponentOutlet } from '@angular/common';
 import { ConfigDialogComponent } from '../dialogs/config-dialog/config-dialog.component';
 import { NgxIconComponent } from 'ngx-page-builder/icons';
+import { ClassManagerService } from '../services/class-manager.service';
 
 @Component({
   standalone: true,

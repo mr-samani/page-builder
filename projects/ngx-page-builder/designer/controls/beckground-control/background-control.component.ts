@@ -41,7 +41,7 @@ import {
   withGradientAngle,
   wrapUrl,
 } from './background-model';
-import { ClassManagerService } from 'ngx-page-builder/core';
+import { ClassManagerService } from '../../services/class-manager.service';
 
 const SIZE_MODES: SegOption[] = [
   { value: 'auto', label: 'Auto (original size)', text: 'Auto' },

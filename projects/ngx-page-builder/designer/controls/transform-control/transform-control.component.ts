@@ -33,7 +33,7 @@ import {
   TransformKind,
   TransformLayer,
 } from './transform-model';
-import { ClassManagerService } from 'ngx-page-builder/core';
+import { ClassManagerService } from '../../services/class-manager.service';
 
 interface AxisConfig {
   axis: Axis;

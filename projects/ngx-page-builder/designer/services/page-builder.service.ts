@@ -18,11 +18,11 @@ import {
   BlockCss,
   Breakpoint,
   randomStrnig,
-  ClassManagerService,
 } from 'ngx-page-builder/core';
 import { getDefaultBlockClasses, getDefaultBlockDirective } from '../helper/getDefaultBlockDirective';
 import { Notify } from 'ngx-kit/notify';
 import { IDropEvent } from 'ngx-kit/drag-resize';
+import { ClassManagerService } from './class-manager.service';
 
 /** بخش‌های صفحه: header / footer فقط در حالت PrintPage وجود دارند */
 export type PageZone = 'header' | 'body' | 'footer';
