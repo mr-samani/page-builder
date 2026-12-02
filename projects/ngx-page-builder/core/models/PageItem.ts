@@ -114,12 +114,17 @@ export class PageItem implements IPageItem {
     this.options.attributes[name] = value;
   }
 
-  public async getComponentInstance(sourceItemList: SourceItem[]) {
+  public async getComponentInstance(sourceItemList: SourceItem[], preview = false) {
     if (this.customComponent && this.customComponent.componentKey) {
       const finded = sourceItemList.find((x) => x.customComponent?.componentKey === this.customComponent!.componentKey);
       if (finded) {
         this.customComponent = { ...this.customComponent, ...finded.customComponent! };
-        return await this.customComponent.component();
+        const cc = this.customComponent;
+        return await (preview && cc.previewComponent
+          ? cc.previewComponent()
+          : cc.component
+            ? cc.component()
+            : undefined);
       } else {
         console.error(`Custom component with key ${this.customComponent.componentKey} not found in CustomSources.`);
       }

@@ -1,0 +1,30 @@
+<table class="properties-table">
+  <tbody>
+    <tr>
+      <td>{{ 'MaxFeatureShow' | tr }}</td>
+      <td>
+        <div class="pi-group">
+          <input
+            type="number"
+            name="maxFeatureShow"
+            id="maxFeatureShow"
+            [(ngModel)]="settings.maxFeatureShow"
+            (change)="update()" />
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <td>{{ 'BuyLink' | tr }}</td>
+      <td>
+        <div class="pi-group">
+          <input
+            type="string"
+            name="buyLink"
+            id="buyLink"
+            [(ngModel)]="settings.buyLink"
+            (change)="update()" />
+        </div>
+      </td>
+    </tr>
+  </tbody>
+</table>

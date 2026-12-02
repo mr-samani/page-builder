@@ -3,8 +3,8 @@ import { NgxPagePreviewComponent, providePagePreview } from 'ngx-page-builder/pr
 import { IPagebuilderOutput } from 'ngx-page-builder/core';
 import { InitializeDynamicData } from '../dynamic-data/dynamic-data';
 import { FormsModule } from '@angular/forms';
-import { CustomSources } from '../custom-source/custom-sources';
 import { FilePickerService } from '../builder/file-picker.service';
+import { CustomSourcesPreview } from '../custom-source/custom-sources';
 
 @Component({
   selector: 'app-preview',
@@ -14,7 +14,7 @@ import { FilePickerService } from '../builder/file-picker.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
     providePagePreview({
-      customSources: CustomSources,
+      customSources: CustomSourcesPreview,
       publicCss: ['/bootstrap.min.css'],
       publicJs: ['/bootstrap.min.js'],
     }),

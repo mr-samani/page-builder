@@ -31,9 +31,7 @@ export class SliderComponent implements AfterViewInit, OnDestroy {
   carouselId = 'carousel-' + crypto.randomUUID();
   slider: any = {};
   constructor() {}
-  ngOnDestroy(): void {
-    throw new Error('Method not implemented.');
-  }
+  ngOnDestroy(): void {}
   ngAfterViewInit(): void {
     //this.doc.addEventListener('DOMContentLoaded', () => this.loadSlider());
   }

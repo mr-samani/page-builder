@@ -7,6 +7,7 @@ import { Page } from '../models/Page';
 import { IPagebuilderOutput } from '../contracts/IPageBuilderOutput';
 import { IPageItem } from '../contracts/IPageItem';
 import { LibPreviewConsts } from '../consts/LibPreviewConsts';
+import { compileBlocksCss, isBlockClass } from '../utiles/block-css';
 import { applyPageStylesToDocument } from '../utiles/preview-styles';
 import { waitForFontsToLoad, waitForRenderComplete } from '../utiles/rendering';
 
@@ -276,6 +277,15 @@ export class PagePreviewService {
     this.pageContainer = pageContainer;
     await this.cleanCanvas();
     this.data = data;
+    this.treeIds.clear();
+    this.innerCss.clear();
+    this.doc.querySelectorAll('style[data-pb-inner]').forEach((e) => e.remove());
+    for (const p of this.data.data) {
+      this.collectTreeIds(p?.headerItems);
+      this.collectTreeIds(p?.bodyItems);
+      this.collectTreeIds(p?.footerItems);
+    }
+    // استایل‌ها قبل از ساخت بلاک‌ها: هم FOUC ندارد و هم اندازه‌گیری‌های کامپوننت‌ها روی استایل نهایی انجام می‌شود
     this.setStyle();
     await this.loadPageData();
     if (LibPreviewConsts.viewMode == 'PrintPage') {
@@ -284,6 +294,7 @@ export class PagePreviewService {
       this.containerClassName = `web-page-view`;
     }
 
+    // timeout ی فونت نباید کل preview را از کار بیندازد
     await waitForFontsToLoad(5000, this.doc).catch(() => undefined);
     await waitForRenderComplete();
     console.timeEnd('✅ Render complete');
@@ -397,11 +408,20 @@ export class PagePreviewService {
   private async genElms(list: IPageItem[], container: HTMLElement | null, index = -1) {
     if (!container) return;
     for (let i = 0; i < list.length; i++) {
-      list[i].el = await this.createBlockElement(list[i], container, index);
+      list[i].el = await this.buildBlock(list[i], container, index);
     }
   }
 
+/**
+   * ساخت یک بلاک (و فرزندانش). برای بلاک‌هایی که خارج از درخت صفحه ساخته می‌شوند
+   * (مثل layout ی داخلی کاستوم بلاک‌ها) استایل‌شان هم خودکار اضافه می‌شود.
+   */
   async createBlockElement(item: IPageItem, container: HTMLElement, index = -1) {
+    this.addBlockStyles(item);
+    return this.buildBlock(item, container, index);
+  }
+
+    private async buildBlock(item: IPageItem, container: HTMLElement, index = -1) {
     let el = await this.dynamicElementService.createBlock(
       LibPreviewConsts.SourceItemList,
       false,
@@ -411,10 +431,52 @@ export class PagePreviewService {
     );
     if (!(item as PageItem).customComponent && item.children && item.children.length > 0 && el) {
       for (const child of item.children) {
-        await this.createBlockElement(child, el);
+        await this.buildBlock(child, el);
       }
     }
     return el;
+  }
+
+  /** id ی همه‌ی آیتم‌های درخت صفحه — استایل‌شان در setStyle کامپایل شده و نباید دوباره اضافه شود */
+  private treeIds = new Set<string>();
+  /** CSS ی آیتم‌های بیرون از درخت که تا الان اضافه شده‌اند (برای جلوگیری از تکرار) */
+  private innerCss = new Set<string>();
+
+  private collectTreeIds(items: IPageItem[] | undefined) {
+    for (const it of items ?? []) {
+      if (it.id) this.treeIds.add(it.id);
+      this.collectTreeIds(it.children);
+      if ((it as PageItem).template) this.collectTreeIds([(it as PageItem).template as IPageItem]);
+    }
+  }
+
+  private ensureBlockClasses(item: IPageItem): void {
+    if (item.css && !item.classList?.some((c) => isBlockClass(c))) {
+      item.classList ??= [];
+      item.classList.push(`blk-${item.id}`);
+    }
+    for (const c of item.children ?? []) this.ensureBlockClasses(c);
+    const tpl = (item as PageItem).template;
+    if (tpl) this.ensureBlockClasses(tpl as IPageItem);
+  }
+
+  /**
+   * استایل بلاک‌هایی که خارج از درخت صفحه ساخته می‌شوند (مثلاً layout ی داخلی یک کاستوم بلاک) را اضافه می‌کند.
+   * مثل طراح (ClassManager.addBlockCss) خودکار از createBlockElement صدا زده می‌شود؛ نیازی به صدا زدن دستی نیست.
+   * آیتم‌های داخل درخت صفحه و CSS ی تکراری نادیده گرفته می‌شوند.
+   */
+  addBlockStyles(item: IPageItem): void {
+    if (item.id && this.treeIds.has(item.id)) return;
+    // مثل ClassManager.ensureBlockClassName: بدون کلاس blk-<id> روی المنت، سلکتور استایل به المان نمی‌رسد.
+    // باید قبل از ساخت المان‌ها انجام شود (کلاس‌ها هنگام ساخت از classList گرفته می‌شوند).
+    this.ensureBlockClasses(item);
+    const css = compileBlocksCss([item]);
+    if (!css || this.innerCss.has(css)) return;
+    this.innerCss.add(css);
+    const el = this.doc.createElement('style');
+    el.setAttribute('data-pb-inner', item.id ?? '');
+    el.textContent = css;
+    this.doc.head.appendChild(el);
   }
 
   private setStyle() {

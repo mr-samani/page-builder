@@ -14,7 +14,6 @@ import {
   NGX_PAGE_BUILDER_SNIPPET_STORE,
   NGX_PAGE_BUILDER_FILE_PICKER,
   NGX_PAGE_BUILDER_HTML_EDITOR,
-  NGX_PAGE_BUILDER_STORAGE_SERVICE,
   NgxPageBuilder,
   providePageBuilder,
 } from 'ngx-page-builder/designer';
@@ -22,10 +21,9 @@ import { FilePickerService } from './file-picker.service';
 import { InitializeDynamicData } from '../dynamic-data/dynamic-data';
 import { HtmlEditorService } from './html-editor.service';
 import { Router } from '@angular/router';
-import { CustomSources } from '../custom-source/custom-sources';
-import { LocalStoreService } from '../custom-storage/localstore.service';
 import { SnippetService } from './snippet.service';
 import { ICssVariable } from 'ngx-page-builder/core';
+import { CustomSourcesDesigner } from '../custom-source/custom-sources';
 @Component({
   selector: 'app-builder',
   templateUrl: './builder.component.html',
@@ -34,7 +32,7 @@ import { ICssVariable } from 'ngx-page-builder/core';
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
     providePageBuilder({
-      customSources: CustomSources,
+      customSources: CustomSourcesDesigner,
       storageType: StorageType.LocalStorage,
       enableSaveAsSnippet: true,
       enableShotcuts: true,

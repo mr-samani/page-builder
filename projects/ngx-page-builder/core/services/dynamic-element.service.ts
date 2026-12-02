@@ -253,7 +253,7 @@ export class DynamicElementService {
     item: PageItem,
     index: number | null,
   ): Promise<HTMLElement> {
-    const component = await item.getComponentInstance(sourceItemList);
+    const component = await item.getComponentInstance(sourceItemList, !editMode);
     if (!component) {
       console.warn('Not exist custom component:', item.customComponent);
       throw new Error('Not exist custom component');

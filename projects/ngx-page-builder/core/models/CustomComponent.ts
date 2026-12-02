@@ -11,7 +11,15 @@ export class CustomComponent {
    * - lazy loaded component
    * @example ()=> import(./chart/chart.component).then(c=>c.MyChartComponent)
    */
-  component!: () => Promise<Type<any>>;
+  component?: () => Promise<Type<any>>;
+
+  /**
+   * کامپوننت مخصوص پیش‌نمایش / خروجی نهایی (اختیاری)
+   * - اگر داده شود، در preview به‌جای `component` ساخته می‌شود. این کامپوننت نباید به طراح (PageBuilderService) وابسته باشد.
+   * - اگر داده نشود، `component` در preview هم استفاده می‌شود.
+   * @example ()=> import(../chart/chart-preview.component).then(c=>c.ChartPreviewComponent)
+   */
+  previewComponent?: () => Promise<Type<any>>;
 
   /**
    * Custom component settings reference
